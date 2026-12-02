@@ -179,3 +179,65 @@ all 64 matched selected tokens (maximum absolute difference 0.000219), and
 all six accepted replies remained identical. No eligible probe reply named
 the tested subject or its updated adjective. The narrowest next target is
 retrieval of a *prior* subject-bearing episode when the topic returns.
+
+## 004 — a prior episode after the field opens
+
+In the default `neoleo` run, Leo's native selector chooses the entire first
+word of each sentence-phonon. A word can span several BPE tokens. The
+experts wait for a boundary after its letters, including across apostrophes
+and hyphens. A fresh phonon or repair starts with an empty token history.
+Hearing still moves the body, intention and attention before speech.
+
+Once per human turn, the assembly compares whole words in the newly heard
+episode with the older entries in its 32-episode bank. A cue needs at least
+three letters and two distinct older episodes. Matching uses Leo's ASCII
+word boundaries and School stop words. Of the recurring cues, it takes the
+one with the smallest product of its episode count and one plus its birth
+corpus frequency. A tie goes to the most recent matching episode. A retained
+suffix begins at its first known word boundary. The selected episode is the
+last time Leo heard the cue before this turn.
+
+After the opening, that episode gets one of the assembly's existing seats.
+Its vote is a projection of its own lived token transitions onto each
+candidate's semantic vector. The ordinary chamber-dependent admission
+threshold sets the minimum gate. The rest of the assembly uses its usual
+budget. The trace's `prior_id` records the match even when its seat is muted.
+Seat IDs, gates and contributions show what actually voted.
+
+The Python lineage selects the first seed from the field. PostGPT grows
+bigram, trigram and Hebbian metaweights from its text. Q updates a parliament
+through NoTorch and writes a spore carrying chamber state, prophecies and
+periodic elements. The older C Leo's GGUF spore carries his own grown
+embeddings, voices and retention. Here the new connection uses the episode
+bank already present in a native v2 `.neostate`. At birth that bank is empty.
+After restoration the same corpus and the saved hearing supply the evidence
+for recall. The route itself is recomputed on the next human turn.
+[Python Leo](https://github.com/ariannamethod/leo/blob/46d2395aa0bb17a8e928a047eca3e9a1f8329700/leo.py#L3177-L3196) ·
+[C Leo's spore](https://github.com/ariannamethod/leo/blob/50a46e1cadac2f846c6a8d78a8177924ada7a1f2/leo.c#L4538-L4560) ·
+[PostGPT](https://github.com/ariannamethod/postgpt/blob/b711595defb135231dda9858677a4a66578d0d9b/postgpt.c#L241-L404) ·
+[Q's parliament](https://github.com/ariannamethod/q/blob/aa4f39ce9ae796d85d6ff109a6c50ed794547fc6/postgpt_q.c#L971-L1016) ·
+[Q's spore](https://github.com/ariannamethod/q/blob/aa4f39ce9ae796d85d6ff109a6c50ed794547fc6/postgpt_q.c#L1905-L1931)
+
+Reproduce with `make neoleo` and
+`python3 experiments/neoleo_prior.py /tmp/neo-prior-new` on the archive's
+native numeric layout. The replay reconstructs all six 003 snapshots and
+checks their SHA-256 hashes before branching. Every arm hears the same probe
+at zero additional ticks. `--field-opening` keeps the new opening and uses
+the 002 episode selector. `--assembly-002` replays the full 002/003 behavior.
+`--legacy` continues to select 001.
+
+| Same six saved bodies | Correction votes with nonzero contribution after opening | Replies naming the subject | Replies naming the update |
+| --- | ---: | ---: | ---: |
+| Field opening, 002 episode selection | 1 / 50 | 1 / 6 | 0 / 6 |
+| Field opening, prior episode seat (default) | 50 / 50 | 0 / 6 | 0 / 6 |
+| Prior episode muted | 0 / 50 | 1 / 6 | 0 / 6 |
+| Zero gain | 0 / 63 | 0 / 6 | 0 / 6 |
+
+All six initial sampled openings matched the corresponding zero-gain runs.
+All 12 guarded choices in the default arm had zero expert contribution.
+Withdrawing episode 3 changed three accepted replies. In the room scene at
+seed 42 the eligible reply was “He said goodnight to the dark. The slow creak
+of it.” With the episode muted Leo said “He would miss the small life. The
+room is full of leaves.” The correction reached the vote in every eligible
+choice. The updated property reached zero of six accepted replies.
+[Full replies and traces](experiments/neoleo_004/)

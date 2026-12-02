@@ -113,6 +113,49 @@ static void bank_test(Leo *leo) {
     assert(!neo_memory_valid(&p.memory));
 }
 
+static void prior_recall_test(Leo *leo) {
+    NeoParliament p = {.gain=NEO_GAIN, .mask=15, .field_opening=1, .recall_prior=1};
+    assert(!p.memory.episode_count && !p.prior_id);
+    neo_hear_line(&p, leo, "Copper copper.");
+    neo_hear_line(&p, leo, "Copper?");
+    assert(!p.prior_id); /* Two mentions in one older episode count once. */
+    neo_hear_line(&p, leo, "The hinge is shut.");
+    neo_hear_line(&p, leo, "COPPER has cooled.");
+    assert(p.prior_id == 2);
+    neo_hear_line(&p, leo, "The hinge swings.");
+    neo_hear_line(&p, leo, "I can see the HinGe again.");
+    assert(p.prior_id == 5);
+    neo_hear_line(&p, leo, "Copper, copper!");
+    assert(p.prior_id == 4);
+    neo_hear_line(&p, leo, "The copperplate is here again.");
+    assert(!p.prior_id); /* Whole-word match, and Leo's existing stop words. */
+
+    for (int i = 0; i < NEO_EPISODES; i++) neo_hear_line(&p, leo, "...");
+    neo_hear_line(&p, leo, "Copper.");
+    assert(!p.prior_id);
+    neo_hear_line(&p, leo, "Copper.");
+    uint64_t previous = p.memory.human_turns;
+    neo_hear_line(&p, leo, "Copper.");
+    assert(p.prior_id == previous);
+
+    const uint16_t split[] = {' ', 'L', 'e', 'o', '\'', 's', '-', 'b', 'e', 'l', 'l', ' '};
+    neo_owner = &p;
+    for (int n = 0; n < (int)(sizeof split / sizeof *split); n++) {
+        neo_prepare(leo, leo->presence, split, n);
+        assert(p.opening && !p.active && neo_score(leo, 'L', NULL, 3.0f) == 0.0f);
+    }
+    neo_prepare(leo, leo->presence, split, (int)(sizeof split / sizeof *split));
+    assert(!p.opening);
+    neo_prepare(leo, leo->presence, NULL, 0);
+    assert(p.opening); /* A new sentence, including a repair, has a fresh opening. */
+    neo_owner = NULL;
+
+    NeoEpisode suffix = {.count=9, .truncated=1, .token={'c','o','p','p','e','r',' ','o','k'}};
+    char surface[NEO_SURFACE_BYTES];
+    neo_episode_surface(leo, &suffix, surface);
+    assert(!strcmp(surface, "       ok"));
+}
+
 int main(void) {
     assembly_test();
     directional_learning();
@@ -133,6 +176,7 @@ int main(void) {
     Leo *a=neo_birth(corpus,&control), *b=neo_birth(corpus,&off);
     assert(a&&b);
     bank_test(a);
+    prior_recall_test(a);
     assert(neo_memory_valid(&control.memory));
     assert(!memcmp(&control.memory,&off.memory,sizeof control.memory));
     assert(control.memory.expert[0].observations > 0);

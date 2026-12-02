@@ -8,6 +8,17 @@ two tokens; four-head Q/K/V attention recalls whole episodes; six coupled
 chambers settle before speech; retention, presence, scars, the origin, lived
 moments, and silent inner movement persist in one permanently running body.
 
+## 2026-12-02 — Neo Leo 004, a returning episode
+
+The field now opens every sentence-phonon in the expert CLI. After the first
+word, a word heard across earlier turns can bring the most recent matching
+episode back to vote. From six checksum-matched 003 bodies, the correction
+contributed on 50/50 eligible choices, up from 1/50 with the same opening
+and the previous selection. Muting it changed three accepted replies. The
+new property appeared in zero of six. The archived answers include the
+entire replies, including incomplete surfaces.
+[Neo Leo 004](NEOLEO.md#004--a-prior-episode-after-the-field-opens)
+
 ## 2026-12-02 — Neo Leo 003: the missing correction vote
 
 The expert CLI can run Leo's native inner ticks before a restored dialogue.

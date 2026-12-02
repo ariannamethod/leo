@@ -21,7 +21,8 @@ def write_json(path, value):
 def replay(binary, corpus, output, seed, control):
     def run(label, lines, *flags):
         trace = output / f"{seed}-{label}.jsonl"
-        cmd = [binary, "--corpus", corpus, "--trace", trace, *flags]
+        routing = [] if "--legacy" in flags else ["--assembly-002"]
+        cmd = [binary, "--corpus", corpus, "--trace", trace, *routing, *flags]
         result = subprocess.run(cmd, input="\n".join(lines) + "\n", text=True,
                                 check=True, capture_output=True)
         answers = result.stdout.splitlines()
