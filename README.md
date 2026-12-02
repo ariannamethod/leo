@@ -59,7 +59,9 @@ Leo never took the easy architectural path, and the boundaries we set for oursel
 ## The current heart
 
 An experimental **[Neo Leo](NEOLEO.md)** convenes continuing readers of Leo's
-metaweight field and temporary readers of heard episodes at each token choice.
+metaweight field and temporary readers of heard episodes. The field opens each
+sentence. Once the first word closes, a recurring word can recall the last
+earlier episode in which Leo heard it. Its reader votes on Leo's own candidates.
 Complexity, novelty and disagreement determine how many vote. `make neoleo` builds it with
 separate snapshots, vote traces and matched on/off experiments.
 

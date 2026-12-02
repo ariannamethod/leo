@@ -25,7 +25,7 @@ def trial(binary, corpus, root, scene, seed):
     with TemporaryDirectory() as temp:
         snapshot = Path(temp)/"body"
         def run(lines, *args):
-            result = subprocess.run([binary, "--corpus", corpus, *args], text=True,
+            result = subprocess.run([binary, "--assembly-002", "--corpus", corpus, *args], text=True,
                                     input="\n".join(lines)+"\n", capture_output=True, check=True)
             answers = result.stdout.splitlines()
             assert len(answers) == len(lines)

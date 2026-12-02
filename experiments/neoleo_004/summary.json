@@ -1,0 +1,46 @@
+{
+  "field": {
+    "choices": 62,
+    "eligible": 50,
+    "correction_seats": 1,
+    "nonzero_votes": 1,
+    "subject": 1,
+    "updated": 0,
+    "previous": 0,
+    "replies_with_correction_seat": 1,
+    "replies_different_from_prior": 3
+  },
+  "prior": {
+    "choices": 62,
+    "eligible": 50,
+    "correction_seats": 50,
+    "nonzero_votes": 50,
+    "subject": 0,
+    "updated": 0,
+    "previous": 0,
+    "replies_with_correction_seat": 6,
+    "replies_different_from_prior": 0
+  },
+  "mute": {
+    "choices": 62,
+    "eligible": 50,
+    "correction_seats": 0,
+    "nonzero_votes": 0,
+    "subject": 1,
+    "updated": 0,
+    "previous": 0,
+    "replies_with_correction_seat": 0,
+    "replies_different_from_prior": 3
+  },
+  "off": {
+    "choices": 75,
+    "eligible": 63,
+    "correction_seats": 63,
+    "nonzero_votes": 0,
+    "subject": 0,
+    "updated": 0,
+    "previous": 0,
+    "replies_with_correction_seat": 6,
+    "replies_different_from_prior": 5
+  }
+}

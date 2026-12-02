@@ -59,7 +59,8 @@ typedef struct {
     float gate[NEO_SEATS];
     float gain;
     unsigned mask, active;
-    int legacy, fixed, no_episodes;
+    int legacy, fixed, no_episodes, field_opening, recall_prior, opening;
+    uint64_t prior_id;
     uint64_t mute_episode, source[NEO_SEATS];
     float pressure, disagreement;
     FILE *trace;
@@ -128,10 +129,100 @@ static int neo_bootstrap(NeoParliament *p, const Leo *leo,
     return n > 0;
 }
 
+/* Read the bank through Leo's own BPE. The left edge of a retained suffix
+ * may be half a word. Ignore it up to the first boundary. */
+#define NEO_SURFACE_BYTES (NEO_EPISODE_TOKENS * LEO_TOKEN_BYTES + 1)
+static void neo_episode_surface(const Leo *leo, const NeoEpisode *ep, char *out) {
+    int skip = ep->truncated;
+    for (unsigned i = 0; i < ep->count; i++) {
+        const LeoToken *token = &leo->model.bpe.token[ep->token[i]];
+        for (unsigned j = 0; j < token->length; j++) {
+            uint8_t c = token->bytes[j];
+            if (!leo_word_byte(c)) skip = 0;
+            *out++ = !skip && leo_word_byte(c) ? (char)tolower(c) : ' ';
+        }
+    }
+    *out = 0;
+}
+
+typedef struct {
+    char *word;
+    uint64_t latest;
+    unsigned documents;
+    unsigned last_slot;
+} NeoCue;
+
+static int neo_cue_compare(const void *left, const void *right) {
+    return strcmp(((const NeoCue *)left)->word, ((const NeoCue *)right)->word);
+}
+
+/* A recurring word can reopen one seat. Its evidence must occur in two
+ * distinct older episodes. Each episode contributes once per word. */
+static uint64_t neo_prior_episode(const Leo *leo, const NeoMemory *m, const NeoEpisode *current) {
+    if (m->episode_count < 3) return 0;
+    char cue_text[NEO_SURFACE_BYTES], older[NEO_SURFACE_BYTES];
+    neo_episode_surface(leo, current, cue_text);
+    /* Each retained word takes at least three bytes and a separator. */
+    size_t capacity = strlen(cue_text) / 4 + 1;
+    NeoCue *cues = calloc(capacity, sizeof *cues);
+    if (!cues) return 0;
+    size_t count = 0;
+    char *next = NULL;
+    for (char *w = strtok_r(cue_text, " ", &next); w; w = strtok_r(NULL, " ", &next)) {
+        size_t size = strlen(w);
+        if (size >= 3 && size < LEO_WORD_BYTES && !leo_glyph_stop(w))
+            cues[count++].word = w;
+    }
+    qsort(cues, count, sizeof *cues, neo_cue_compare);
+    size_t unique = 0;
+    for (size_t i = 0; i < count; i++)
+        if (!unique || strcmp(cues[i].word, cues[unique-1].word))
+            cues[unique++] = cues[i];
+    for (unsigned slot = 0; slot < m->episode_count; slot++) {
+        const NeoEpisode *ep = &m->episode[slot];
+        if (ep->id >= current->id) continue;
+        neo_episode_surface(leo, ep, older);
+        for (char *w = strtok_r(older, " ", &next); w; w = strtok_r(NULL, " ", &next)) {
+            NeoCue key = {.word = w};
+            NeoCue *hit = bsearch(&key, cues, unique, sizeof *cues, neo_cue_compare);
+            if (!hit || hit->last_slot == slot + 1) continue;
+            hit->last_slot = slot + 1;
+            hit->documents++;
+            if (ep->id > hit->latest) hit->latest = ep->id;
+        }
+    }
+    uint64_t prior = 0, best_cost = UINT64_MAX;
+    for (size_t i = 0; i < unique; i++) {
+        const NeoCue *cue = &cues[i];
+        if (cue->documents < 2) continue;
+        uint64_t cost = (UINT64_C(1) + leo_lexicon_count(&leo->model, cue->word)) * cue->documents;
+        if (cost < best_cost || (cost == best_cost && cue->latest > prior)) {
+            best_cost = cost;
+            prior = cue->latest;
+        }
+    }
+    free(cues);
+    return prior;
+}
+
+static int neo_opening_complete(const Leo *leo, const uint16_t *history, int count) {
+    int started = 0;
+    for (int i = 0; i < count; i++) {
+        const LeoToken *token = &leo->model.bpe.token[history[i]];
+        for (unsigned j = 0; j < token->length; j++) {
+            uint8_t c = token->bytes[j];
+            if (leo_word_byte(c)) started = 1;
+            else if (started && c != '\'' && c != '-') return 1;
+        }
+    }
+    return 0;
+}
+
 static void neo_hear_line(NeoParliament *p, const Leo *leo, const char *line) {
     uint16_t ids[LEO_LINE_BYTES];
     int n = leo_bpe_encode(&leo->model.bpe, (const uint8_t *)line,
                            (int)strlen(line), ids, LEO_LINE_BYTES);
+    p->prior_id = 0;
     if (!n) return;
     neo_hear_ids(p, leo, ids, n, 0);
     NeoMemory *m = &p->memory;
@@ -154,6 +245,8 @@ static void neo_hear_line(NeoParliament *p, const Leo *leo, const char *line) {
     m->episode[m->episode_cursor] = ep;
     m->episode_cursor = (m->episode_cursor + 1) % NEO_EPISODES;
     if (m->episode_count < NEO_EPISODES) m->episode_count++;
+    if (p->recall_prior && !p->no_episodes && !p->legacy)
+        p->prior_id = neo_prior_episode(leo, m, &ep);
 }
 
 static void neo_episode_prediction(const NeoEpisode *ep, const Leo *leo,
@@ -202,19 +295,27 @@ static void neo_convene(NeoParliament *p, const Leo *leo, const float *query) {
         p->gate[best] = strength[best];
     }
     if (p->no_episodes) return;
+    int prior_slot = -1;
     float relevance[NEO_EPISODES] = {0};
     for (unsigned i = 0; i < p->memory.episode_count; i++) {
         const NeoEpisode *ep = &p->memory.episode[i];
         if (ep->id == p->mute_episode || ep->count < 2) continue;
+        if (ep->id == p->prior_id) prior_slot = (int)i;
         float match = fmaxf(0, leo_cosine(query, ep->key, LEO_DIM));
         float age = (float)(p->memory.human_turns - ep->id);
         relevance[i] = match * match / (1.0f + 0.10f * age);
     }
+    const float threshold = 0.12f + 0.25f * (1.0f - p->pressure);
     for (int pick = 0; pick < budget; pick++) {
         int best = -1;
-        float score = 0.12f + 0.25f * (1.0f - p->pressure);
-        for (unsigned i = 0; i < p->memory.episode_count; i++)
-            if (relevance[i] > score) { best = i; score = relevance[i]; }
+        float score = threshold;
+        if (pick == 0 && prior_slot >= 0) {
+            best = prior_slot;
+            score = fmaxf(relevance[best], threshold);
+        } else {
+            for (unsigned i = 0; i < p->memory.episode_count; i++)
+                if (relevance[i] > score) { best = i; score = relevance[i]; }
+        }
         if (best < 0) break;
         relevance[best] = 0;
         int seat = NEO_READERS + pick;
@@ -239,6 +340,8 @@ static void neo_prepare(void *body, const float *intention,
     memset(p->gate, 0, sizeof p->gate);
     p->active = 0;
     p->pressure = p->disagreement = 0;
+    p->opening = p->field_opening && !neo_opening_complete(leo, history, history_n);
+    if (p->opening) return;
     float retrieval[LEO_DIM] = {0};
     for (int e = 0; e < NEO_READERS; e++) {
         float spoken[LEO_DIM] = {0}, context[LEO_DIM], heard[LEO_DIM];
@@ -309,7 +412,10 @@ static void neo_choice(void *body, uint16_t id) {
             fprintf(p->trace, "%s{\"seat\":%d,\"episode\":%llu,\"gate\":%.9g,\"vote\":%.9g,"
                     "\"contribution\":%.9g}", e ? "," : "", e, (unsigned long long)p->source[e],
                     p->gate[e], votes[e], p->gain * p->gate[e] * votes[e]);
-        fputs("]}\n", p->trace);
+        if (p->field_opening)
+            fprintf(p->trace, "],\"opening\":%d,\"prior_id\":%llu}\n", p->opening,
+                    (unsigned long long)p->prior_id);
+        else fputs("]}\n", p->trace);
     }
 }
 
@@ -425,6 +531,7 @@ static int neo_load(Leo *leo, NeoParliament *p, const char *path) {
             if (memory.episode[i].token[t] >= leo->model.bpe.vocab) ok = 0;
     if (!ok || !leo_load_state(leo, path)) return 0;
     p->memory = memory;
+    p->prior_id = 0;
     leo_heard_replay(leo);
     leo_origin_moment(leo);
     return 1;
@@ -454,7 +561,8 @@ static Leo *neo_birth(const char *corpus_path, NeoParliament *p) {
 static int neo_usage(const char *name) {
     fprintf(stderr, "usage: %s [--corpus FILE] [--load SNAPSHOT] [--save NEW_SNAPSHOT]\n"
                     "       [--seed UINT64] [--off] [--mask 0..15] [--trace NEW_JSONL]\n"
-                    "       [--legacy] [--fixed] [--no-episodes] [--mute-episode ID] [--idle-before 0..4096]\n"
+                    "       [--fixed] [--no-episodes] [--mute-episode ID] [--idle-before 0..4096]\n"
+                    "       [--field-opening | --assembly-002 | --legacy]\n"
                     "One input line per turn; EOF saves the requested snapshot.\n", name);
     return 2;
 }
@@ -464,10 +572,19 @@ int main(int argc, char **argv) {
     uint64_t seed = 0;
     unsigned idle_before = 0;
     int seeded = 0;
-    NeoParliament parliament = {.gain = NEO_GAIN, .mask = 15};
+    int route_set = 0;
+    NeoParliament parliament = {.gain = NEO_GAIN, .mask = 15, .field_opening = 1, .recall_prior = 1};
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "--off")) { parliament.gain = 0; continue; }
-        if (!strcmp(argv[i], "--legacy")) { parliament.legacy = 1; continue; }
+        if (!strcmp(argv[i], "--field-opening") || !strcmp(argv[i], "--assembly-002") ||
+            !strcmp(argv[i], "--legacy")) {
+            if (route_set) return neo_usage(argv[0]);
+            route_set = 1;
+            parliament.recall_prior = 0;
+            parliament.legacy = !strcmp(argv[i], "--legacy");
+            parliament.field_opening = !strcmp(argv[i], "--field-opening");
+            continue;
+        }
         if (!strcmp(argv[i], "--fixed")) { parliament.fixed = 1; continue; }
         if (!strcmp(argv[i], "--no-episodes")) { parliament.no_episodes = 1; continue; }
         if (i + 1 >= argc) return neo_usage(argv[0]);
