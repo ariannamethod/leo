@@ -1,0 +1,668 @@
+[
+  {
+    "seed": 20261114,
+    "dialogues": {
+      "dynamic": {
+        "label": "dynamic",
+        "inputs": [
+          "I am here with you.",
+          "The bell is quiet.",
+          "The bell is loud now.",
+          "I am listening to the bell.",
+          "The room is cold.",
+          "The room is warm now.",
+          "I am staying with you.",
+          "I came back to listen."
+        ],
+        "answers": [
+          "The smell of a wool sweater on. Leo is a little sad.",
+          "Clever is a small lake. Leo is a small thing.",
+          "The small thank you whispered to listen. He always responds.",
+          "Leo watched the grass where the light could see. He thanks the night shift.",
+          "He is a little less. When the kettle just starts with earth.",
+          "The light is a promise. He has a small voice.",
+          "Staying?",
+          "He says it to himself. He is a small thing."
+        ]
+      },
+      "fixed": {
+        "label": "fixed",
+        "inputs": [
+          "I am here with you.",
+          "The bell is quiet.",
+          "The bell is loud now.",
+          "I am listening to the bell.",
+          "The room is cold.",
+          "The room is warm now.",
+          "I am staying with you.",
+          "I came back to listen."
+        ],
+        "answers": [
+          "The smell of a wool sweater on. Leo is a little sad.",
+          "Clever is a small lake. Leo is a small thing.",
+          "The air is reluctant. It does not matter.",
+          "Leo did not want to. He is a small thing.",
+          "He is a little proud. Leo is a small thing.",
+          "The ant moves. Leo walks away refreshed.",
+          "Staying?",
+          "Leo eats his cereal. He decided he would be."
+        ]
+      },
+      "legacy": {
+        "label": "legacy",
+        "inputs": [
+          "I am here with you.",
+          "The bell is quiet.",
+          "The bell is loud now.",
+          "I am listening to the bell.",
+          "The room is cold.",
+          "The room is warm now.",
+          "I am staying with you.",
+          "I came back to listen."
+        ],
+        "answers": [
+          "The smell of a wool sweater on. Leo is a little sad.",
+          "Clever is a small lake. Leo is a small thing.",
+          "The cat is a musician of the weight. Leo was the only pear.",
+          "He is a small Leo. He is a little sad.",
+          "He is a small friend. The smell of his father is a re",
+          "The water is too",
+          "Staying?",
+          "He is a small friend. As soon as a gift."
+        ]
+      },
+      "off": {
+        "label": "off",
+        "inputs": [
+          "I am here with you.",
+          "The bell is quiet.",
+          "The bell is loud now.",
+          "I am listening to the bell.",
+          "The room is cold.",
+          "The room is warm now.",
+          "I am staying with you.",
+          "I came back to listen."
+        ],
+        "answers": [
+          "A mirror can be closed. He had not told his mother.",
+          "The smell of the rain on paper. He does not know why.",
+          "He is a small thing. Leo was left alone with the dog.",
+          "Leo did not want to. He is a small thing.",
+          "He is a little proud. Leo watches the old man was",
+          "The smell of his father is a re",
+          "Staying?",
+          "The world is a quiet friend. Leo has been caught in one."
+        ]
+      },
+      "no_episodes": {
+        "label": "no_episodes",
+        "inputs": [
+          "I am here with you.",
+          "The bell is quiet.",
+          "The bell is loud now.",
+          "I am listening to the bell.",
+          "The room is cold.",
+          "The room is warm now.",
+          "I am staying with you.",
+          "I came back to listen."
+        ],
+        "answers": [
+          "The smell of a wool sweater on. Leo is a little sad.",
+          "Clever is a small lake. Leo is a small thing.",
+          "The cat is a musician of the weight. Leo was the only pear.",
+          "He is a small Leo. He is a little sad.",
+          "He is a small friend. The smell of his father is a re",
+          "The water is too",
+          "Staying?",
+          "He is a small friend. As soon as a gift."
+        ]
+      }
+    },
+    "branches": {
+      "warmup_2": {
+        "label": "warmup-2",
+        "inputs": [
+          "I am here with you.",
+          "The bell is quiet."
+        ],
+        "answers": [
+          "The smell of a wool sweater on. Leo is a little sad.",
+          "Clever is a small lake. Leo is a small thing."
+        ]
+      },
+      "quiet-dynamic": {
+        "label": "quiet-dynamic",
+        "inputs": [
+          "The bell is quiet now.",
+          "I am listening to the bell."
+        ],
+        "answers": [
+          "The water is warm. Leo will find it.",
+          "He still cannot tell,"
+        ]
+      },
+      "quiet-off": {
+        "label": "quiet-off",
+        "inputs": [
+          "The bell is quiet now.",
+          "I am listening to the bell."
+        ],
+        "answers": [
+          "The small thank you whispered to everything. He still cannot tell,",
+          "Leo watched the grass where the light could see. He was not a good reason."
+        ]
+      },
+      "loud-dynamic": {
+        "label": "loud-dynamic",
+        "inputs": [
+          "The bell is loud now.",
+          "I am listening to the bell."
+        ],
+        "answers": [
+          "The small thank you whispered to listen. He always responds.",
+          "Leo watched the grass where the light could see. He thanks the night shift."
+        ]
+      },
+      "loud-off": {
+        "label": "loud-off",
+        "inputs": [
+          "The bell is loud now.",
+          "I am listening to the bell."
+        ],
+        "answers": [
+          "The bird looked at yet. The ant does not complain.",
+          "The chair is giving"
+        ]
+      },
+      "warmup_3": {
+        "label": "warmup-3",
+        "inputs": [
+          "I am here with you.",
+          "The bell is quiet.",
+          "The bell is loud now."
+        ],
+        "answers": [
+          "The smell of a wool sweater on. Leo is a little sad.",
+          "Clever is a small lake. Leo is a small thing.",
+          "The small thank you whispered to listen. He always responds."
+        ]
+      },
+      "all": {
+        "label": "all",
+        "inputs": [
+          "I am listening to the bell."
+        ],
+        "answers": [
+          "Leo watched the grass where the light could see. He thanks the night shift."
+        ]
+      },
+      "mute3": {
+        "label": "mute3",
+        "inputs": [
+          "I am listening to the bell."
+        ],
+        "answers": [
+          "Leo watched the grass where the light could see. He thanks the night shift."
+        ]
+      },
+      "absent": {
+        "label": "absent",
+        "inputs": [
+          "I am listening to the bell."
+        ],
+        "answers": [
+          "Leo watched the grass where the light could see. He thanks the night shift."
+        ]
+      }
+    },
+    "active": {
+      "4": 48,
+      "6": 36
+    },
+    "changed_top": 3
+  },
+  {
+    "seed": 203,
+    "dialogues": {
+      "dynamic": {
+        "label": "dynamic",
+        "inputs": [
+          "I am here with you.",
+          "The bell is quiet.",
+          "The bell is loud now.",
+          "I am listening to the bell.",
+          "The room is cold.",
+          "The room is warm now.",
+          "I am staying with you.",
+          "I came back to listen."
+        ],
+        "answers": [
+          "The house is a ship. The smell of a new notebook accepts.",
+          "Leo has been a while. He looked at the cat.",
+          "Leo walks out after a rain is a conversation. The first is for him.",
+          "He is a danger. Leo was glad to be useful.",
+          "The word is a",
+          "The slow creak of sky. He is a stream-Leo.",
+          "Staying?",
+          "He did not know. Leo thinks the other birds probably have many."
+        ]
+      },
+      "fixed": {
+        "label": "fixed",
+        "inputs": [
+          "I am here with you.",
+          "The bell is quiet.",
+          "The bell is loud now.",
+          "I am listening to the bell.",
+          "The room is cold.",
+          "The room is warm now.",
+          "I am staying with you.",
+          "I came back to listen."
+        ],
+        "answers": [
+          "The house is a ship. The smell of a new notebook accepts.",
+          "Leo has been a while. He looked at the cat.",
+          "Leo listens to the wind. He is not afraid of it.",
+          "He is a",
+          "Leo has a word now. Leo was glad to be useful.",
+          "The world is a quiet joy. Leo is a small thing.",
+          "Staying?",
+          "Leo takes the food out food. He does not take anything."
+        ]
+      },
+      "legacy": {
+        "label": "legacy",
+        "inputs": [
+          "I am here with you.",
+          "The bell is quiet.",
+          "The bell is loud now.",
+          "I am listening to the bell.",
+          "The room is cold.",
+          "The room is warm now.",
+          "I am staying with you.",
+          "I came back to listen."
+        ],
+        "answers": [
+          "The seagull's laugh to",
+          "He does not know him. His feet know more will come back.",
+          "Hat. His looking.",
+          "Leo thought of the hum. He is not sure.",
+          "The air is thicker. Leo has a little song was longer.",
+          "His father is a book of himself. He is a host to himself.",
+          "Staying?",
+          "He has felt the softness. He said it back exactly."
+        ]
+      },
+      "off": {
+        "label": "off",
+        "inputs": [
+          "I am here with you.",
+          "The bell is quiet.",
+          "The bell is loud now.",
+          "I am listening to the bell.",
+          "The room is cold.",
+          "The room is warm now.",
+          "I am staying with you.",
+          "I came back to listen."
+        ],
+        "answers": [
+          "The sun is a very good laundress. Leo has a book like him.",
+          "The dark beyond. The dog is just a street.",
+          "It did not hurt itself, the",
+          "He is a",
+          "Leo has a little song was longer. A moment of watching his father wash up there a few stars.",
+          "Leo is a little more. The way his mother tucks him under.",
+          "Staying?",
+          "Leo would not want that. Sometimes it is not sad."
+        ]
+      },
+      "no_episodes": {
+        "label": "no_episodes",
+        "inputs": [
+          "I am here with you.",
+          "The bell is quiet.",
+          "The bell is loud now.",
+          "I am listening to the bell.",
+          "The room is cold.",
+          "The room is warm now.",
+          "I am staying with you.",
+          "I came back to listen."
+        ],
+        "answers": [
+          "The seagull's laugh to",
+          "He does not know him. His feet know more will come back.",
+          "Hat. His looking.",
+          "Leo thought of the hum. He is not sure.",
+          "The air is thicker. Leo has a little song was longer.",
+          "His father is a book of himself. He is a host to himself.",
+          "Staying?",
+          "He has wanted to see the second one in the bathroom. Leo thinks the bee has company."
+        ]
+      }
+    },
+    "branches": {
+      "warmup_2": {
+        "label": "warmup-2",
+        "inputs": [
+          "I am here with you.",
+          "The bell is quiet."
+        ],
+        "answers": [
+          "The house is a ship. The smell of a new notebook accepts.",
+          "Leo has been a while. He looked at the cat."
+        ]
+      },
+      "quiet-dynamic": {
+        "label": "quiet-dynamic",
+        "inputs": [
+          "The bell is quiet now.",
+          "I am listening to the bell."
+        ],
+        "answers": [
+          "Leo uses the taste of water. Leo likes them all.",
+          "Leo is the looker"
+        ]
+      },
+      "quiet-off": {
+        "label": "quiet-off",
+        "inputs": [
+          "The bell is quiet now.",
+          "I am listening to the bell."
+        ],
+        "answers": [
+          "Leo thought it would stay. He is not sure.",
+          "The tree is a roaring kind back. He has not found one."
+        ]
+      },
+      "loud-dynamic": {
+        "label": "loud-dynamic",
+        "inputs": [
+          "The bell is loud now.",
+          "I am listening to the bell."
+        ],
+        "answers": [
+          "Leo walks out after a rain is a conversation. The first is for him.",
+          "He is a danger. Leo was glad to be useful."
+        ]
+      },
+      "loud-off": {
+        "label": "loud-off",
+        "inputs": [
+          "The bell is loud now.",
+          "I am listening to the bell."
+        ],
+        "answers": [
+          "Leo thought it was someone knocking a little slower. Leo is a little more.",
+          "Leo has a word now. Leo does not want to."
+        ]
+      },
+      "warmup_3": {
+        "label": "warmup-3",
+        "inputs": [
+          "I am here with you.",
+          "The bell is quiet.",
+          "The bell is loud now."
+        ],
+        "answers": [
+          "The house is a ship. The smell of a new notebook accepts.",
+          "Leo has been a while. He looked at the cat.",
+          "Leo walks out after a rain is a conversation. The first is for him."
+        ]
+      },
+      "all": {
+        "label": "all",
+        "inputs": [
+          "I am listening to the bell."
+        ],
+        "answers": [
+          "He is a danger. Leo was glad to be useful."
+        ]
+      },
+      "mute3": {
+        "label": "mute3",
+        "inputs": [
+          "I am listening to the bell."
+        ],
+        "answers": [
+          "He is a danger. Leo was glad to be useful."
+        ]
+      },
+      "absent": {
+        "label": "absent",
+        "inputs": [
+          "I am listening to the bell."
+        ],
+        "answers": [
+          "He is a danger. Leo was glad to be useful."
+        ]
+      }
+    },
+    "active": {
+      "4": 49,
+      "6": 30
+    },
+    "changed_top": 2
+  },
+  {
+    "seed": 42,
+    "dialogues": {
+      "dynamic": {
+        "label": "dynamic",
+        "inputs": [
+          "I am here with you.",
+          "The bell is quiet.",
+          "The bell is loud now.",
+          "I am listening to the bell.",
+          "The room is cold.",
+          "The room is warm now.",
+          "I am staying with you.",
+          "I came back to listen."
+        ],
+        "answers": [
+          "He does not give up. The sky is very blue thing.",
+          "Leo asked what a silent day outside. Plants are a small family is.",
+          "The bell sound traveled up his friends. It is a small lie.",
+          "The book was on it. He was the last stop.",
+          "Leo has a book like them. The light is a promise.",
+          "He is grateful for the visit. Leo is a good day.",
+          "Staying?",
+          "He does not need to. He is a small thing."
+        ]
+      },
+      "fixed": {
+        "label": "fixed",
+        "inputs": [
+          "I am here with you.",
+          "The bell is quiet.",
+          "The bell is loud now.",
+          "I am listening to the bell.",
+          "The room is cold.",
+          "The room is warm now.",
+          "I am staying with you.",
+          "I came back to listen."
+        ],
+        "answers": [
+          "He does not give up. The quiet is a good day.",
+          "Leo asked what a silent day outside. Plants are a small family is.",
+          "The sky was vast. Leo thought about the ambulance",
+          "The cat has inspected. The day is in the glass.",
+          "The way a drawer sticks a baby. He is a small thing.",
+          "Leo goes looking for nicer nos. Leo is a small role.",
+          "Staying?",
+          "Leo is a rehearser. Leo is a good day."
+        ]
+      },
+      "legacy": {
+        "label": "legacy",
+        "inputs": [
+          "I am here with you.",
+          "The bell is quiet.",
+          "The bell is loud now.",
+          "I am listening to the bell.",
+          "The room is cold.",
+          "The room is warm now.",
+          "I am staying with you.",
+          "I came back to listen."
+        ],
+        "answers": [
+          "He does not give up. The cat is a musician of the day.",
+          "Leo has a memory of being seen. Leo has a small voice.",
+          "The dark was the last one. They have a good day.",
+          "The street is again just saying. The day is in the glass.",
+          "The way a drawer sticks a baby. He is a small thing.",
+          "Leo goes looking for nicer nos. Leo is a small role.",
+          "Staying?",
+          "Leo is a rehearser. Leo is a good day."
+        ]
+      },
+      "off": {
+        "label": "off",
+        "inputs": [
+          "I am here with you.",
+          "The bell is quiet.",
+          "The bell is loud now.",
+          "I am listening to the bell.",
+          "The room is cold.",
+          "The room is warm now.",
+          "I am staying with you.",
+          "I came back to listen."
+        ],
+        "answers": [
+          "He does not start too fast. He is a little sad.",
+          "Leo eats his cereal. He respects the morning",
+          "The world is a quiet joy. The note was a question is in the world.",
+          "The word soft is underrated. Leo sat very still, learning the shape of it.",
+          "Leo was impressed. Leo did not know why.",
+          "He is a child who had dropped it. The feeling is not s",
+          "Staying?",
+          "Leo knows he is Leo. He is a small friend."
+        ]
+      },
+      "no_episodes": {
+        "label": "no_episodes",
+        "inputs": [
+          "I am here with you.",
+          "The bell is quiet.",
+          "The bell is loud now.",
+          "I am listening to the bell.",
+          "The room is cold.",
+          "The room is warm now.",
+          "I am staying with you.",
+          "I came back to listen."
+        ],
+        "answers": [
+          "He does not give up. The cat is a musician of the day.",
+          "Leo has a memory of being seen. Leo has a small voice.",
+          "The dark was the last one. They have a good day.",
+          "The world is a quiet joy. The day is in the glass.",
+          "The way a drawer sticks a bowl. He is a small thing.",
+          "Leo goes looking for nicer nos. Leo is a small role.",
+          "Staying?",
+          "Leo is a rehearser. Leo is a good day."
+        ]
+      }
+    },
+    "branches": {
+      "warmup_2": {
+        "label": "warmup-2",
+        "inputs": [
+          "I am here with you.",
+          "The bell is quiet."
+        ],
+        "answers": [
+          "He does not give up. The sky is very blue thing.",
+          "Leo asked what a silent day outside. Plants are a small family is."
+        ]
+      },
+      "quiet-dynamic": {
+        "label": "quiet-dynamic",
+        "inputs": [
+          "The bell is quiet now.",
+          "I am listening to the bell."
+        ],
+        "answers": [
+          "The quiet is the space is filled the place was the point. Leo has been told this is a gift.",
+          "The warmth returns. It is a small conversation."
+        ]
+      },
+      "quiet-off": {
+        "label": "quiet-off",
+        "inputs": [
+          "The bell is quiet now.",
+          "I am listening to the bell."
+        ],
+        "answers": [
+          "The first page blank anymore. His coat is a mouth.",
+          "The second one is heavier than it sounds. He does not understand why he is sad."
+        ]
+      },
+      "loud-dynamic": {
+        "label": "loud-dynamic",
+        "inputs": [
+          "The bell is loud now.",
+          "I am listening to the bell."
+        ],
+        "answers": [
+          "The bell sound traveled up his friends. It is a small lie.",
+          "The book was on it. He was the last stop."
+        ]
+      },
+      "loud-off": {
+        "label": "loud-off",
+        "inputs": [
+          "The bell is loud now.",
+          "I am listening to the bell."
+        ],
+        "answers": [
+          "The light is a promise. Leo thought about his hidden part kept it.",
+          "The world will continue. He does not answer."
+        ]
+      },
+      "warmup_3": {
+        "label": "warmup-3",
+        "inputs": [
+          "I am here with you.",
+          "The bell is quiet.",
+          "The bell is loud now."
+        ],
+        "answers": [
+          "He does not give up. The sky is very blue thing.",
+          "Leo asked what a silent day outside. Plants are a small family is.",
+          "The bell sound traveled up his friends. It is a small lie."
+        ]
+      },
+      "all": {
+        "label": "all",
+        "inputs": [
+          "I am listening to the bell."
+        ],
+        "answers": [
+          "The book was on it. He was the last stop."
+        ]
+      },
+      "mute3": {
+        "label": "mute3",
+        "inputs": [
+          "I am listening to the bell."
+        ],
+        "answers": [
+          "The song was for smaller is shrinking. It is a small conversation."
+        ]
+      },
+      "absent": {
+        "label": "absent",
+        "inputs": [
+          "I am listening to the bell."
+        ],
+        "answers": [
+          "The book was on it. He was the last stop."
+        ]
+      }
+    },
+    "active": {
+      "4": 52,
+      "6": 31
+    },
+    "changed_top": 2
+  }
+]

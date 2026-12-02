@@ -8,6 +8,46 @@ two tokens; four-head Q/K/V attention recalls whole episodes; six coupled
 chambers settle before speech; retention, presence, scars, the origin, lived
 moments, and silent inner movement persist in one permanently running body.
 
+## 2026-12-02 — Neo Leo 003: the missing correction vote
+
+The expert CLI can run Leo's native inner ticks before a restored dialogue.
+Six matched bodies heard a changed property and one intervening human line.
+On returning to the subject, the correction voted at one of 64 internal
+choices. The intervening line and the current cue voted at all 64. After
+128 inner ticks the combined scores moved, with identical accepted replies.
+The 24 probe answers and traces identify episode recruitment as the next
+place to work. See [Neo Leo 003](NEOLEO.md#003--hearing-an-update-across-silence).
+
+## 2026-12-02 — recovered Neo Leo 002
+
+Oleg's dynamic parliament is back on the experimental branch. The new replay
+retains all 168 answers and per-choice traces. Dynamic versus fixed budget
+changed 16/24 replies. Withholding episode voices changed 19/24, and muting
+the correction episode from the same body changed 1/3 follow-ups.
+All 48 corresponding legacy and zero-gain replies match the 001 archive.
+
+## 2026-11-14 — Neo Leo 001: four readers of the metaweight field
+
+Oleg proposed experts that vote directly in Leo's corpus-grown probability
+space. `neoleo.c` now supplies that experimental path: four directional
+co-occurrence readers with different temporal traces, online hearing, votes
+before top-48 sampling and a complete body-plus-parliament snapshot.
+Ordinary Leo compiles to identical assembly; its living state is not opened
+by the experiment. See [NEOLEO.md](NEOLEO.md) for equations, commands, tests
+and the full first result.
+
+Three seeds, eight turns and three arms retain 72 complete answers. All-expert
+versus disabled changes 21/24 replies; muting the first reader changes 2/24.
+The leading candidate changes in 7/237 all-expert internal selections.
+Unfinished clauses and topic drift remain; the bell and room updates are not
+explicitly retained. The next target is attribution of a vote to heard content
+and more distinct context-conditioned experience in each reader.
+
+Causal-learning, disabled-parity, source-isolation, exact-resume and snapshot
+rejection gates pass, as does the existing court self-check. Address and
+undefined-behavior sanitizer checks pass with leak detection disabled because
+the executor's tracing prevents LeakSanitizer from running.
+
 ## 2026-09-26 — A.164b rejected: the corpus in the body's unit
 
 Preregistered after A.164a: every voice in the selector speaks in one unit.

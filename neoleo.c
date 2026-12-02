@@ -1,0 +1,549 @@
+/* Neo Leo: four causal co-occurrence readers in Leo's own meaning field.
+ * The ordinary leo target compiles without these three optional hooks.
+ * No pretrained body, gradient tape or external runtime is needed. */
+#define _POSIX_C_SOURCE 200809L
+#include <stdint.h>
+#include <stddef.h>
+static void neo_prepare(void *, const float *, const uint16_t *, int);
+static float neo_score(void *, uint16_t, const float *, float);
+static void neo_choice(void *, uint16_t);
+#define LEO_EXPERT_PREPARE neo_prepare
+#define LEO_EXPERT_SCORE neo_score
+#define LEO_EXPERT_CHOICE neo_choice
+#define main leo_service_main
+#include "leo.c"
+#undef main
+
+#define NEO_READERS 4
+#define NEO_SEATS 8
+#define NEO_EPISODES 32
+#define NEO_EPISODE_TOKENS 256
+#define NEO_GAIN 0.75f
+
+/* Each reader accumulates directional co-occurrences at one time scale.
+ * These are online statistics, with no optimizer or pretrained tensors.
+ * A target is observed AFTER its prediction has been scored. */
+static const float neo_decay[NEO_READERS] = {0.0f, 0.5f, 0.85f, 0.97f};
+typedef struct {
+    float association[LEO_DIM][LEO_DIM];
+    float heard[LEO_DIM];
+    float quality;
+    uint64_t observations;
+} NeoExpert;
+
+typedef struct {
+    NeoExpert expert[NEO_READERS];
+    uint64_t human_turns;
+} NeoMemoryV1;
+
+typedef struct {
+    uint64_t id;
+    uint16_t count, truncated;
+    uint16_t token[NEO_EPISODE_TOKENS];
+    float key[LEO_DIM];
+} NeoEpisode;
+
+typedef struct {
+    NeoExpert expert[NEO_READERS];
+    uint64_t human_turns;
+    NeoEpisode episode[NEO_EPISODES];
+    uint32_t episode_count, episode_cursor;
+    float latest[LEO_DIM], novelty;
+} NeoMemory;
+
+_Static_assert(offsetof(NeoMemory, episode) == sizeof(NeoMemoryV1), "v1 memory prefix");
+
+typedef struct {
+    NeoMemory memory;
+    float prediction[NEO_SEATS][LEO_DIM];
+    float gate[NEO_SEATS];
+    float gain;
+    unsigned mask, active;
+    int legacy, fixed, no_episodes;
+    uint64_t mute_episode, source[NEO_SEATS];
+    float pressure, disagreement;
+    FILE *trace;
+    uint64_t choices, changed_top, candidates;
+    float base_best, voted_best;
+    uint16_t base_id, voted_id;
+} NeoParliament;
+
+/* This executable owns one body. Tests may swap the owner between calls. */
+static NeoParliament *neo_owner;
+
+static void neo_prediction(const NeoExpert *e, const float *context, float *out) {
+    leo_project(e->association, context, out);
+    leo_normalize(out, LEO_DIM);
+}
+
+static void neo_observe(NeoExpert *e, const float *context, const float *target) {
+    if (leo_norm(context, LEO_DIM) < 0.1f ||
+        leo_norm(target, LEO_DIM) < 0.1f || e->observations == UINT64_MAX) return;
+    float prediction[LEO_DIM];
+    neo_prediction(e, context, prediction);
+    float quality = leo_cosine(prediction, target, LEO_DIM);
+    e->observations++;
+    float rate = 1.0f / (float)(e->observations < 4096 ? e->observations : 4096);
+    e->quality += rate * (quality - e->quality);
+    for (int row = 0; row < LEO_DIM; row++)
+        for (int col = 0; col < LEO_DIM; col++) {
+            float joint = target[row] * context[col];
+            e->association[row][col] += rate * (joint - e->association[row][col]);
+        }
+}
+
+static void neo_advance(float *context, const float *token, int seat) {
+    for (int d = 0; d < LEO_DIM; d++)
+        context[d] = neo_decay[seat] * context[d] + (1.0f - neo_decay[seat]) * token[d];
+    /* Preserve the EMA's magnitude; normalize a copy when reading it. */
+}
+
+static void neo_hear_ids(NeoParliament *p, const Leo *leo,
+                         const uint16_t *ids, int count, int birth) {
+    float context[NEO_READERS][LEO_DIM] = {{0}};
+    for (int i = 0; i < count; i++) {
+        if (ids[i] >= leo->model.bpe.vocab) continue;
+        const LeoToken *token = &leo->model.bpe.token[ids[i]];
+        /* Stable corpus coordinates, shared with every candidate's projection.
+         * Heard traces are independent from Leo's mutable adaptation vectors. */
+        for (int e = 0; e < NEO_READERS; e++) {
+            float query[LEO_DIM];
+            memcpy(query, context[e], sizeof query);
+            leo_normalize(query, LEO_DIM);
+            neo_observe(&p->memory.expert[e], query, token->semantic);
+            neo_advance(context[e], token->semantic, e);
+            if (!birth) neo_advance(p->memory.expert[e].heard, token->semantic, e);
+        }
+    }
+}
+
+static int neo_bootstrap(NeoParliament *p, const Leo *leo,
+                         const uint8_t *text, size_t length) {
+    if (length > INT_MAX || length > SIZE_MAX / sizeof(uint16_t)) return 0;
+    uint16_t *ids = malloc((length + 1) * sizeof *ids);
+    if (!ids) return 0;
+    int n = leo_bpe_encode(&leo->model.bpe, text, (int)length, ids, (int)length);
+    neo_hear_ids(p, leo, ids, n, 1);
+    free(ids);
+    return n > 0;
+}
+
+static void neo_hear_line(NeoParliament *p, const Leo *leo, const char *line) {
+    uint16_t ids[LEO_LINE_BYTES];
+    int n = leo_bpe_encode(&leo->model.bpe, (const uint8_t *)line,
+                           (int)strlen(line), ids, LEO_LINE_BYTES);
+    if (!n) return;
+    neo_hear_ids(p, leo, ids, n, 0);
+    NeoMemory *m = &p->memory;
+    if (m->human_turns == UINT64_MAX) return;
+    NeoEpisode ep = {.id = ++m->human_turns};
+    int start = n > NEO_EPISODE_TOKENS ? n - NEO_EPISODE_TOKENS : 0;
+    ep.truncated = start > 0;
+    for (int i = start; i < n; i++) {
+        const LeoToken *t = &leo->model.bpe.token[ids[i]];
+        ep.token[ep.count++] = ids[i];
+        float weight = 1.0f / sqrtf(1.0f + t->frequency);
+        for (int d = 0; d < LEO_DIM; d++) ep.key[d] += weight * t->semantic[d];
+    }
+    leo_normalize(ep.key, LEO_DIM);
+    float nearest = 0;
+    for (unsigned i = 0; i < m->episode_count; i++)
+        nearest = fmaxf(nearest, leo_cosine(ep.key, m->episode[i].key, LEO_DIM));
+    m->novelty = leo_clamp(1.0f - nearest, 0, 1);
+    memcpy(m->latest, ep.key, sizeof ep.key);
+    m->episode[m->episode_cursor] = ep;
+    m->episode_cursor = (m->episode_cursor + 1) % NEO_EPISODES;
+    if (m->episode_count < NEO_EPISODES) m->episode_count++;
+}
+
+static void neo_episode_prediction(const NeoEpisode *ep, const Leo *leo,
+                                   const float *query, float *out) {
+    float context[LEO_DIM] = {0};
+    memset(out, 0, LEO_DIM * sizeof *out);
+    for (unsigned i = 0; i < ep->count; i++) {
+        const LeoToken *t = &leo->model.bpe.token[ep->token[i]];
+        if (i) {
+            float match = fmaxf(0, leo_cosine(context, query, LEO_DIM));
+            float weight = match * match * match * match / sqrtf(1.0f + t->frequency);
+            for (int d = 0; d < LEO_DIM; d++) out[d] += weight * t->semantic[d];
+        }
+        for (int d = 0; d < LEO_DIM; d++)
+            context[d] = 0.5f * context[d] + 0.5f * t->semantic[d];
+    }
+    leo_normalize(out, LEO_DIM);
+}
+
+static void neo_convene(NeoParliament *p, const Leo *leo, const float *query) {
+    float disagreement = 0;
+    unsigned pairs = 0;
+    for (int a = 0; a < NEO_READERS; a++) if (p->gate[a] > 0)
+        for (int b = a+1; b < NEO_READERS; b++) if (p->gate[b] > 0) {
+            disagreement += 0.5f * (1.0f - leo_cosine(p->prediction[a], p->prediction[b], LEO_DIM));
+            pairs++;
+        }
+    p->disagreement = pairs ? disagreement / (float)pairs : 0;
+    p->pressure = leo_clamp(0.45f * leo->chamber[LEO_COMPLEX] +
+        0.35f * p->memory.novelty + 0.20f * p->disagreement, 0, 1);
+    int budget = p->fixed ? NEO_READERS : 1 + (int)floorf(3.0f * p->pressure + 0.5f);
+    float strength[NEO_READERS];
+    memcpy(strength, p->gate, sizeof strength);
+    memset(p->gate, 0, sizeof p->gate);
+    for (int pick = 0; pick < budget; pick++) {
+        int best = -1;
+        float merit = -1;
+        for (int e = 0; e < NEO_READERS; e++) if (strength[e] > 0 && p->gate[e] == 0) {
+            float redundancy = 0;
+            for (int j = 0; j < NEO_READERS; j++) if (p->gate[j] > 0)
+                redundancy = fmaxf(redundancy, leo_cosine(p->prediction[e], p->prediction[j], LEO_DIM));
+            float score = strength[e] * (1.0f - 0.5f * redundancy);
+            if (score > merit) { best = e; merit = score; }
+        }
+        if (best < 0) break;
+        p->gate[best] = strength[best];
+    }
+    if (p->no_episodes) return;
+    float relevance[NEO_EPISODES] = {0};
+    for (unsigned i = 0; i < p->memory.episode_count; i++) {
+        const NeoEpisode *ep = &p->memory.episode[i];
+        if (ep->id == p->mute_episode || ep->count < 2) continue;
+        float match = fmaxf(0, leo_cosine(query, ep->key, LEO_DIM));
+        float age = (float)(p->memory.human_turns - ep->id);
+        relevance[i] = match * match / (1.0f + 0.10f * age);
+    }
+    for (int pick = 0; pick < budget; pick++) {
+        int best = -1;
+        float score = 0.12f + 0.25f * (1.0f - p->pressure);
+        for (unsigned i = 0; i < p->memory.episode_count; i++)
+            if (relevance[i] > score) { best = i; score = relevance[i]; }
+        if (best < 0) break;
+        relevance[best] = 0;
+        int seat = NEO_READERS + pick;
+        const NeoEpisode *ep = &p->memory.episode[best];
+        neo_episode_prediction(ep, leo, query, p->prediction[seat]);
+        if (leo_norm(p->prediction[seat], LEO_DIM) < 0.1f) continue;
+        p->source[seat] = ep->id;
+        p->gate[seat] = score * expf(2.0f * score);
+    }
+}
+
+static void neo_prepare(void *body, const float *intention,
+                         const uint16_t *history, int history_n) {
+    NeoParliament *p = neo_owner;
+    if (!p) return;
+    Leo *leo = body;
+    p->candidates = 0;
+    p->base_best = p->voted_best = -INFINITY;
+    p->base_id = p->voted_id = UINT16_MAX;
+    memset(p->source, 0, sizeof p->source);
+    memset(p->prediction, 0, sizeof p->prediction);
+    memset(p->gate, 0, sizeof p->gate);
+    p->active = 0;
+    p->pressure = p->disagreement = 0;
+    float retrieval[LEO_DIM] = {0};
+    for (int e = 0; e < NEO_READERS; e++) {
+        float spoken[LEO_DIM] = {0}, context[LEO_DIM], heard[LEO_DIM];
+        for (int i = 0; i < history_n; i++)
+            if (history[i] < leo->model.bpe.vocab)
+                neo_advance(spoken, leo->model.bpe.token[history[i]].semantic, e);
+        leo_normalize(spoken, LEO_DIM);
+        memcpy(heard, p->memory.expert[e].heard, sizeof heard);
+        leo_normalize(heard, LEO_DIM);
+        for (int d = 0; d < LEO_DIM; d++)
+            context[d] = 0.55f * intention[d] + 0.25f * heard[d] + 0.20f * spoken[d];
+        leo_normalize(context, LEO_DIM);
+        neo_prediction(&p->memory.expert[e], context, p->prediction[e]);
+        p->gate[e] = (p->mask & (1u << e)) && p->memory.expert[e].observations
+                   ? expf(2.0f * p->memory.expert[e].quality) : 0.0f;
+        if (e == 2)
+            for (int d = 0; d < LEO_DIM; d++)
+                retrieval[d] = 0.60f * p->memory.latest[d] + 0.25f * intention[d] + 0.15f * spoken[d];
+    }
+    leo_normalize(retrieval, LEO_DIM);
+    if (!p->legacy) neo_convene(p, leo, retrieval);
+    float total = 0;
+    for (int e = 0; e < NEO_SEATS; e++) {
+        total += p->gate[e];
+        p->active += p->gate[e] > 0;
+    }
+    if (total > 0.0f)
+        for (int e = 0; e < NEO_SEATS; e++) p->gate[e] /= total;
+}
+
+static float neo_votes(const NeoParliament *p, const Leo *leo, uint16_t id,
+                        float votes[NEO_SEATS]) {
+    float sum = 0.0f;
+    for (int e = 0; e < NEO_SEATS; e++) {
+        votes[e] = leo_cosine(p->prediction[e], leo->model.bpe.token[id].semantic, LEO_DIM);
+        sum += p->gate[e] * votes[e];
+    }
+    return p->gain * sum;
+}
+
+static float neo_score(void *body, uint16_t id, const float *vector, float base) {
+    (void)vector;
+    NeoParliament *p = neo_owner;
+    if (!p) return 0.0f;
+    float votes[NEO_SEATS];
+    float delta = neo_votes(p, body, id, votes);
+    p->candidates++;
+    if (base > p->base_best) { p->base_best = base; p->base_id = id; }
+    if (base + delta > p->voted_best) { p->voted_best = base + delta; p->voted_id = id; }
+    return delta;
+}
+
+static void neo_choice(void *body, uint16_t id) {
+    NeoParliament *p = neo_owner;
+    if (!p) return;
+    float votes[NEO_SEATS];
+    float delta = neo_votes(p, body, id, votes);
+    p->choices++;
+    p->changed_top += p->base_id != p->voted_id;
+    if (p->trace) {
+        fprintf(p->trace, "{\"choice\":%llu,\"turn\":%llu,\"candidates\":%llu,\"base_top\":%u,"
+            "\"voted_top\":%u,\"selected\":%u,\"delta\":%.9g,\"active\":%u,\"pressure\":%.9g,"
+            "\"novelty\":%.9g,\"complexity\":%.9g,\"disagreement\":%.9g,\"seats\":[",
+            (unsigned long long)p->choices, (unsigned long long)p->memory.human_turns,
+            (unsigned long long)p->candidates, p->base_id, p->voted_id, id, delta, p->active,
+            p->pressure, p->memory.novelty, ((Leo *)body)->chamber[LEO_COMPLEX], p->disagreement);
+        for (int e = 0; e < NEO_SEATS; e++)
+            fprintf(p->trace, "%s{\"seat\":%d,\"episode\":%llu,\"gate\":%.9g,\"vote\":%.9g,"
+                    "\"contribution\":%.9g}", e ? "," : "", e, (unsigned long long)p->source[e],
+                    p->gate[e], votes[e], p->gain * p->gate[e] * votes[e]);
+        fputs("]}\n", p->trace);
+    }
+}
+
+/* One snapshot contains Leo's exact body followed by the expert memory.
+ * New-path publication prevents overwriting a live Leo or an older experiment.
+ * This native-endian format has the same host portability as Leo's body file. */
+typedef struct {
+    char magic[8];
+    uint32_t version, dimension, seats, memory_bytes;
+    uint64_t body_bytes, body_hash, memory_hash;
+} NeoFooter;
+
+static int neo_memory_valid(const NeoMemory *memory) {
+    for (int e = 0; e < NEO_READERS; e++) {
+        const NeoExpert *x = &memory->expert[e];
+        if (!isfinite(x->quality) || fabsf(x->quality) > 1.001f) return 0;
+        for (int d = 0; d < LEO_DIM; d++) {
+            if (!isfinite(x->heard[d]) || fabsf(x->heard[d]) > 1.001f) return 0;
+            for (int c = 0; c < LEO_DIM; c++)
+                if (!isfinite(x->association[d][c]) || fabsf(x->association[d][c]) > 1.001f)
+                    return 0;
+        }
+    }
+    if (memory->episode_count > NEO_EPISODES || memory->episode_cursor >= NEO_EPISODES ||
+        (memory->episode_count < NEO_EPISODES && memory->episode_cursor != memory->episode_count) ||
+        !isfinite(memory->novelty) || memory->novelty < 0 || memory->novelty > 1) return 0;
+    for (int d = 0; d < LEO_DIM; d++)
+        if (!isfinite(memory->latest[d]) || fabsf(memory->latest[d]) > 1.001f) return 0;
+    for (unsigned i = 0; i < memory->episode_count; i++) {
+        const NeoEpisode *ep = &memory->episode[i];
+        if (!ep->id || ep->id > memory->human_turns || !ep->count ||
+            ep->count > NEO_EPISODE_TOKENS || ep->truncated > 1) return 0;
+        for (unsigned j = 0; j < i; j++) if (memory->episode[j].id == ep->id) return 0;
+        for (int d = 0; d < LEO_DIM; d++)
+            if (!isfinite(ep->key[d]) || fabsf(ep->key[d]) > 1.001f) return 0;
+    }
+    return 1;
+}
+
+static int neo_file_hash(FILE *f, uint64_t length, uint64_t *out) {
+    uint64_t hash = UINT64_C(1469598103934665603);
+    uint8_t buffer[8192];
+    if (fseek(f, 0, SEEK_SET)) return 0;
+    while (length) {
+        size_t n = length < sizeof buffer ? (size_t)length : sizeof buffer;
+        if (fread(buffer, 1, n, f) != n) return 0;
+        for (size_t i = 0; i < n; i++) { hash ^= buffer[i]; hash *= UINT64_C(1099511628211); }
+        length -= n;
+    }
+    *out = hash;
+    return 1;
+}
+
+static int neo_save(const Leo *leo, const NeoParliament *p, const char *path) {
+    if (!neo_memory_valid(&p->memory) || !leo_state_finite(leo)) return 0;
+    char directory[1100], staged[1200];
+    int n = snprintf(directory, sizeof directory, "%s.stage.XXXXXX", path);
+    if (n <= 0 || n >= (int)sizeof directory || !mkdtemp(directory)) return 0;
+    snprintf(staged, sizeof staged, "%s/body", directory);
+    int ok = leo_save_state(leo, staged);
+    FILE *f = ok ? fopen(staged, "r+b") : NULL;
+    if (!f) ok = 0;
+    if (f) {
+        struct stat st;
+        NeoFooter footer = {0};
+        memcpy(footer.magic, "NEOLEO02", 8);
+        footer.version = 2;
+        footer.dimension = LEO_DIM;
+        footer.seats = NEO_SEATS;
+        footer.memory_bytes = sizeof p->memory;
+        ok = !fstat(fileno(f), &st) && st.st_size > 0;
+        if (ok) {
+            footer.body_bytes = (uint64_t)st.st_size;
+            footer.memory_hash = leo_hash64(&p->memory, sizeof p->memory);
+            ok = neo_file_hash(f, footer.body_bytes, &footer.body_hash) &&
+                 fseek(f, 0, SEEK_END) == 0 &&
+                 leo_write_block(f, &p->memory, sizeof p->memory) &&
+                 leo_write_block(f, &footer, sizeof footer) &&
+                 fflush(f) == 0 && fsync(fileno(f)) == 0;
+        }
+        if (fclose(f)) ok = 0;
+    }
+    if (ok && link(staged, path)) ok = 0;
+    int saved = errno;
+    unlink(staged);
+    rmdir(directory);
+    errno = saved;
+    return ok;
+}
+
+static int neo_load(Leo *leo, NeoParliament *p, const char *path) {
+    FILE *f = fopen(path, "rb");
+    if (!f) return 0;
+    struct stat st;
+    NeoFooter footer;
+    NeoMemory memory = {0};
+    uint64_t hash = 0;
+    int ok = !fstat(fileno(f), &st) && st.st_size > (off_t)sizeof footer &&
+             !fseek(f, -(long)sizeof footer, SEEK_END) &&
+             leo_read_block(f, &footer, sizeof footer);
+    if (ok) ok = ((footer.version == 2 && !memcmp(footer.magic, "NEOLEO02", 8) &&
+                   footer.seats == NEO_SEATS && footer.memory_bytes == sizeof memory) ||
+                  (footer.version == 1 && !memcmp(footer.magic, "NEOLEO01", 8) &&
+                   footer.seats == NEO_READERS && footer.memory_bytes == sizeof(NeoMemoryV1))) &&
+        footer.dimension == LEO_DIM && (uint64_t)st.st_size > sizeof footer + footer.memory_bytes &&
+        footer.body_bytes == (uint64_t)st.st_size - footer.memory_bytes - sizeof footer &&
+        neo_file_hash(f, footer.body_bytes, &hash) && hash == footer.body_hash &&
+        leo_read_block(f, &memory, footer.memory_bytes) &&
+        leo_hash64(&memory, footer.memory_bytes) == footer.memory_hash && neo_memory_valid(&memory);
+    fclose(f);
+    if (ok) for (unsigned i = 0; i < memory.episode_count; i++)
+        for (unsigned t = 0; t < memory.episode[i].count; t++)
+            if (memory.episode[i].token[t] >= leo->model.bpe.vocab) ok = 0;
+    if (!ok || !leo_load_state(leo, path)) return 0;
+    p->memory = memory;
+    leo_heard_replay(leo);
+    leo_origin_moment(leo);
+    return 1;
+}
+
+static Leo *neo_birth(const char *corpus_path, NeoParliament *p) {
+    size_t length = 0;
+    char *corpus = leo_read_file(corpus_path, &length);
+    if (!corpus) return NULL;
+    Leo *leo = calloc(1, sizeof *leo);
+    if (!leo) { free(corpus); return NULL; }
+    leo_school_init(&leo->school);
+    leo->rng = leo_hash64(corpus, length) ^ UINT64_C(0x4c454f2d414c4956);
+    int ok = leo_model_build(leo, (const uint8_t *)corpus, length);
+    if (ok) ok = neo_bootstrap(p, leo, (const uint8_t *)corpus, length);
+    free(corpus);
+    if (!ok) { leo_model_free(&leo->model); free(leo); return NULL; }
+    leo_attention_init(leo);
+    memcpy(leo->presence, leo->model.origin, sizeof leo->presence);
+    memcpy(leo->retention, leo->model.origin, sizeof leo->retention);
+    leo_origin_moment(leo);
+    leo_mode_update(leo);
+    return leo;
+}
+
+#ifndef NEO_NO_MAIN
+static int neo_usage(const char *name) {
+    fprintf(stderr, "usage: %s [--corpus FILE] [--load SNAPSHOT] [--save NEW_SNAPSHOT]\n"
+                    "       [--seed UINT64] [--off] [--mask 0..15] [--trace NEW_JSONL]\n"
+                    "       [--legacy] [--fixed] [--no-episodes] [--mute-episode ID] [--idle-before 0..4096]\n"
+                    "One input line per turn; EOF saves the requested snapshot.\n", name);
+    return 2;
+}
+
+int main(int argc, char **argv) {
+    const char *corpus = "leo.txt", *input = NULL, *output = NULL, *trace = NULL;
+    uint64_t seed = 0;
+    unsigned idle_before = 0;
+    int seeded = 0;
+    NeoParliament parliament = {.gain = NEO_GAIN, .mask = 15};
+    for (int i = 1; i < argc; i++) {
+        if (!strcmp(argv[i], "--off")) { parliament.gain = 0; continue; }
+        if (!strcmp(argv[i], "--legacy")) { parliament.legacy = 1; continue; }
+        if (!strcmp(argv[i], "--fixed")) { parliament.fixed = 1; continue; }
+        if (!strcmp(argv[i], "--no-episodes")) { parliament.no_episodes = 1; continue; }
+        if (i + 1 >= argc) return neo_usage(argv[0]);
+        const char *arg = argv[++i];
+        if (!strcmp(argv[i-1], "--corpus")) corpus = arg;
+        else if (!strcmp(argv[i-1], "--load")) input = arg;
+        else if (!strcmp(argv[i-1], "--save")) output = arg;
+        else if (!strcmp(argv[i-1], "--trace")) trace = arg;
+        else if (!strcmp(argv[i-1], "--seed") || !strcmp(argv[i-1], "--mask") ||
+                 !strcmp(argv[i-1], "--mute-episode") || !strcmp(argv[i-1], "--idle-before")) {
+            char *end;
+            errno = 0;
+            unsigned long long value = strtoull(arg, &end, 10);
+            if (errno || !*arg || *arg == '-' || *end) return neo_usage(argv[0]);
+            if (!strcmp(argv[i-1], "--mask")) {
+                if (value > 15) return neo_usage(argv[0]);
+                parliament.mask = (unsigned)value;
+            } else if (!strcmp(argv[i-1], "--idle-before")) {
+                if (value > 4096) return neo_usage(argv[0]);
+                idle_before = (unsigned)value;
+            } else if (!strcmp(argv[i-1], "--mute-episode")) {
+                if (!value) return neo_usage(argv[0]);
+                parliament.mute_episode = value;
+            } else { seed = (uint64_t)value; seeded = 1; }
+        } else return neo_usage(argv[0]);
+    }
+    if (output) {
+        struct stat existing;
+        if (!lstat(output, &existing) || errno != ENOENT) {
+            fprintf(stderr, "neoleo: snapshot destination must be a new path: %s\n", output);
+            return 1;
+        }
+    }
+    if (trace) {
+        int fd = open(trace, O_WRONLY | O_CREAT | O_EXCL, S_IRUSR | S_IWUSR);
+        if (fd < 0) { perror("neoleo trace"); return 1; }
+        parliament.trace = fdopen(fd, "w");
+        if (!parliament.trace) { close(fd); perror("neoleo trace"); return 1; }
+    }
+    Leo *leo = neo_birth(corpus, &parliament);
+    if (!leo) { fprintf(stderr, "neoleo: cannot grow the corpus field\n"); return 1; }
+    if (input && !neo_load(leo, &parliament, input)) {
+        fprintf(stderr, "neoleo: snapshot does not match this body or is damaged\n");
+        leo_model_free(&leo->model); free(leo); return 1;
+    }
+    if (seeded) leo->rng = seed;
+    neo_owner = &parliament;
+    for (unsigned tick = 0; tick < idle_before; tick++) leo_inner_tick(leo);
+    char line[LEO_LINE_BYTES], reply[LEO_LINE_BYTES];
+    int status = 0;
+    while (fgets(line, sizeof line, stdin)) {
+        size_t length = strlen(line);
+        if (length && line[length-1] != '\n' && !feof(stdin)) {
+            fprintf(stderr, "neoleo: input line exceeds %d bytes\n", LEO_LINE_BYTES-2);
+            status = 1; break;
+        }
+        while (length && (line[length-1] == '\n' || line[length-1] == '\r')) line[--length] = 0;
+        if (!length) continue;
+        neo_hear_line(&parliament, leo, line);
+        leo_respond(leo, line, reply, sizeof reply);
+        puts(reply);
+        fflush(stdout);
+    }
+    if (ferror(stdin) || ferror(stdout)) status = 1;
+    if (!status && output && !neo_save(leo, &parliament, output)) {
+        fprintf(stderr, "neoleo: cannot publish new snapshot %s: %s\n", output, strerror(errno));
+        status = 1;
+    }
+    fprintf(stderr, "neoleo: choices=%llu changed_top=%llu human_turns=%llu\n",
+            (unsigned long long)parliament.choices,
+            (unsigned long long)parliament.changed_top,
+            (unsigned long long)parliament.memory.human_turns);
+    if (parliament.trace && fclose(parliament.trace)) status = 1;
+    neo_owner = NULL;
+    leo_model_free(&leo->model);
+    free(leo);
+    return status;
+}
+#endif

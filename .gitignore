@@ -9,3 +9,8 @@ leo.next
 *.state.*
 *.sock
 court
+neoleo
+neoleo-test
+*.neostate
+
+__pycache__/

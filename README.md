@@ -58,6 +58,11 @@ Leo never took the easy architectural path, and the boundaries we set for oursel
 
 ## The current heart
 
+An experimental **[Neo Leo](NEOLEO.md)** convenes continuing readers of Leo's
+metaweight field and temporary readers of heard episodes at each token choice.
+Complexity, novelty and disagreement determine how many vote. `make neoleo` builds it with
+separate snapshots, vote traces and matched on/off experiments.
+
 Leo is being rebuilt as one standalone pure-C organism in `leo.c`, using Claude's post-transformer architecture as lineage rather than including or wrapping the old source:
 
 - byte-level perception over 256 base bytes, with a stable 512-merge identity
