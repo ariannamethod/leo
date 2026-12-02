@@ -8,6 +8,14 @@ two tokens; four-head Q/K/V attention recalls whole episodes; six coupled
 chambers settle before speech; retention, presence, scars, the origin, lived
 moments, and silent inner movement persist in one permanently running body.
 
+## 2026-12-02 — recovered Neo Leo 002
+
+Oleg's dynamic parliament is back on the experimental branch. The new replay
+retains all 168 answers and per-choice traces. Dynamic versus fixed budget
+changed 16/24 replies. Withholding episode voices changed 19/24, and muting
+the correction episode from the same body changed 1/3 follow-ups.
+All 48 corresponding legacy and zero-gain replies match the 001 archive.
+
 ## 2026-11-14 — Neo Leo 001: four readers of the metaweight field
 
 Oleg proposed experts that vote directly in Leo's corpus-grown probability

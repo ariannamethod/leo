@@ -21,7 +21,7 @@ make neoleo
 ```
 
 Every snapshot destination must be new. A single `.neostate` contains the body,
-its RNG and heard history, all four experts and their heard traces. Checksums
+its RNG and heard history, the four continuing experts, their traces and the episode bank. Checksums
 and the corpus identity are checked before resuming. Publication uses an
 exclusive new-path link after writing and syncing a private staged file.
 Snapshots use the host's native numeric layout, like the existing Leo body.
@@ -38,11 +38,10 @@ default. A mask does not erase or stop learning in the muted seat. Gain and mask
 are run options, so repeat an ablation option when resuming that ablation.
 An explicit `--seed` overrides the restored RNG; omit it for exact continuation.
 `--trace` also requires a new path. It records each sampling decision's legal
-candidate count, leading token before and after voting, selected token, four
-votes and gates. Leo's SPA can later reject an internally sampled repair;
+candidate count, leading token before and after voting, selected token, votes, source episode IDs and gates. Leo's SPA can later reject an internally sampled repair;
 the trace includes those internal choices, not only visible output tokens.
 
-## What an expert learns and votes
+## The four continuing readers
 
 All coordinates come from Leo's 48-dimensional co-occurrence field. Each
 reader has a 48-by-48 directional association table and a 48-dimensional
@@ -117,3 +116,40 @@ test whether its removal changes that content's continuation. Across the 237 all
 four votes on the selected token is 0.003666; the largest is 0.017485.
 Context-conditioned association retrieval is the next candidate for increasing
 useful differences between their votes.
+
+## 002 — a dynamic parliament
+
+Four continuing readers accumulate directional associations. At each choice,
+Leo computes pressure from the COMPLEX chamber (0.45), novelty of the latest
+heard episode (0.35), and mean pairwise disagreement between reader
+predictions (0.20). Each family gets a budget of `1 + round(3 * pressure)`.
+Continuing readers are chosen by quality and prediction diversity. Up to four
+further voices come from matching heard episodes.
+
+The bank holds 32 human messages. Each keeps the last 256 BPE tokens and their
+frequency-weighted meaning. Within each retrieved episode, preceding context
+votes for the meaning of its successor. Gates share one normalization across
+both families. Each trace seat has an episode ID, vote, gate and additive
+contribution. The turn ID aligns internal choices with their human message.
+
+Use `--fixed` to give each family its full budget, `--no-episodes` to withhold
+temporary voices, `--mute-episode N` to withdraw one heard episode from the
+assembly, and `--legacy` to replay 001. An episode withdrawal changes the
+eligible pool and renormalizes its gates. These options apply per invocation.
+The version 2 snapshot stores the bank. Version 1 snapshots load with their
+original readers and an empty episode bank.
+
+Reproduce the December recovery with
+`python3 experiments/neoleo_replay.py /tmp/neo-002-new`. The script checks
+the original 48 legacy/off replies and retains all 168 new answers and their
+compressed vote traces. The three seeds share the November corpus and inputs.
+
+The recovery replay reproduced the November counts. Of 24 paired turns,
+16 answers differed against the full-budget assembly, 19 against the four
+legacy readers, 21 against zero gain, and 19 against dynamic assembly without
+episode voices. Four voices participated in 149 choices and six in 97.
+Voting changed the leading candidate on seven of these 246 choices. Muting
+episode 3 changed one of the three shared-snapshot follow-ups. Muting absent
+episode 9999 preserved the complete traces and replies. On seed 42 the bell
+enters the correction reply and the follow-up moves to a book. Stable
+retention through a later neutral turn is the next question.

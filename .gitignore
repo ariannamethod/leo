@@ -12,3 +12,5 @@ court
 neoleo
 neoleo-test
 *.neostate
+
+__pycache__/

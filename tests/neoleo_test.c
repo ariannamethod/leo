@@ -31,7 +31,7 @@ static void independent_votes(void) {
     leo->model.bpe.token[1].semantic[1] = 1;
     for (int e=0; e<NEO_SEATS; e++) {
         p.prediction[e][e % 2] = 1;
-        p.gate[e] = 0.25f;
+        p.gate[e] = 1.0f/NEO_SEATS;
     }
     neo_owner = &p;
     float votes[NEO_SEATS];
@@ -42,7 +42,7 @@ static void independent_votes(void) {
     /* The intervention must be capable of reversing the chosen ranking. */
     p.base_best = p.voted_best = -INFINITY;
     for (int e=0; e<NEO_SEATS; e++) {
-        p.prediction[e][0]=0; p.prediction[e][1]=1; p.gate[e]=0.25f;
+        p.prediction[e][0]=0; p.prediction[e][1]=1; p.gate[e]=1.0f/NEO_SEATS;
     }
     neo_score(leo, 0, NULL, 1.0f);
     neo_score(leo, 1, NULL, 0.5f);
@@ -53,7 +53,68 @@ static void independent_votes(void) {
     neo_owner=NULL;
 }
 
+static void assembly_test(void) {
+    NeoParliament p = {.gain=NEO_GAIN,.mask=15,.no_episodes=1};
+    Leo *leo = calloc(1, sizeof *leo);
+    assert(leo);
+    float intent[LEO_DIM]={1}, votes[NEO_SEATS];
+    for (int e=0; e<NEO_READERS; e++) {
+        p.memory.expert[e].observations=1;
+        p.memory.expert[e].association[0][0]=1;
+    }
+    neo_owner=&p;
+    neo_prepare(leo,intent,NULL,0); assert(p.active==1);
+    leo->chamber[LEO_COMPLEX]=1;
+    neo_prepare(leo,intent,NULL,0); assert(p.active==2);
+    p.memory.novelty=1;
+    neo_prepare(leo,intent,NULL,0); assert(p.active==3);
+    for (int e=0; e<NEO_READERS; e++) {
+        p.memory.expert[e].association[0][0]=0;
+        p.memory.expert[e].association[e][0]=1;
+    }
+    neo_prepare(leo,intent,NULL,0); assert(p.active==4);
+    p.no_episodes=0;
+    leo->model.bpe.vocab=2;
+    leo->model.bpe.token[0].semantic[0]=1;
+    leo->model.bpe.token[1].semantic[1]=1;
+    p.memory.episode_count=p.memory.episode_cursor=4;
+    p.memory.human_turns=4;
+    p.memory.latest[0]=1;
+    for (int i=0; i<4; i++) {
+        NeoEpisode *ep=&p.memory.episode[i];
+        ep->id=i+1; ep->count=2; ep->key[0]=1; ep->token[1]=1;
+    }
+    neo_prepare(leo,intent,NULL,0); assert(p.active==8);
+    p.mask=0;
+    p.memory.episode_count=p.memory.episode_cursor=1;
+    neo_prepare(leo,intent,NULL,0);
+    assert(p.active==1 && p.source[NEO_READERS]==1);
+    assert(neo_votes(&p,leo,1,votes)>0.74f && neo_votes(&p,leo,0,votes)==0);
+    NeoMemory before=p.memory;
+    p.mute_episode=1;
+    neo_prepare(leo,intent,NULL,0);
+    assert(p.active==0 && neo_votes(&p,leo,1,votes)==0);
+    assert(!memcmp(&before,&p.memory,sizeof before));
+    neo_owner=NULL;
+    free(leo);
+}
+
+static void bank_test(Leo *leo) {
+    NeoParliament p={0};
+    for (int i=0; i<NEO_EPISODES+5; i++) neo_hear_line(&p,leo,"The bell is quiet.");
+    assert(p.memory.episode_count==NEO_EPISODES && p.memory.episode_cursor==5);
+    assert(p.memory.episode[0].id==NEO_EPISODES+1 && p.memory.novelty<0.00001f);
+    char line[LEO_LINE_BYTES];
+    memset(line,'x',sizeof line-1); line[sizeof line-1]=0;
+    neo_hear_line(&p,leo,line);
+    assert(p.memory.episode[5].truncated && p.memory.episode[5].count==NEO_EPISODE_TOKENS);
+    assert(neo_memory_valid(&p.memory));
+    p.memory.episode[5].count++;
+    assert(!neo_memory_valid(&p.memory));
+}
+
 int main(void) {
+    assembly_test();
     directional_learning();
     independent_votes();
     char directory[] = "/tmp/neoleo-test.XXXXXX";
@@ -71,6 +132,7 @@ int main(void) {
     NeoParliament control={.gain=NEO_GAIN,.mask=15}, off={.gain=0,.mask=15};
     Leo *a=neo_birth(corpus,&control), *b=neo_birth(corpus,&off);
     assert(a&&b);
+    bank_test(a);
     assert(neo_memory_valid(&control.memory));
     assert(!memcmp(&control.memory,&off.memory,sizeof control.memory));
     assert(control.memory.expert[0].observations > 0);

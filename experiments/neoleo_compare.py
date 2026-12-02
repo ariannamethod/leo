@@ -29,7 +29,7 @@ def main():
     for seed in SEEDS:
         for arm, flags in ARMS.items():
             trace = args.output / f"{seed}-{arm}.jsonl"
-            command = [str(args.binary.resolve()), "--corpus", str(args.corpus.resolve()),
+            command = [str(args.binary.resolve()), "--legacy", "--corpus", str(args.corpus.resolve()),
                        "--seed", str(seed), "--trace", str(trace.resolve()), *flags]
             result = subprocess.run(command, input="\n".join(LINES) + "\n",
                                     text=True, capture_output=True, check=True)

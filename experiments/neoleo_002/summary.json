@@ -1,0 +1,15 @@
+{
+  "comparisons": {
+    "fixed": 16,
+    "legacy": 19,
+    "off": 21,
+    "no_episodes": 19
+  },
+  "active": {
+    "4": 149,
+    "6": 97
+  },
+  "changed_top": 7,
+  "single_episode_changes": 1,
+  "answers": 168
+}
