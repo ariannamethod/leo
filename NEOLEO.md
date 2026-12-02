@@ -153,3 +153,29 @@ episode 3 changed one of the three shared-snapshot follow-ups. Muting absent
 episode 9999 preserved the complete traces and replies. On seed 42 the bell
 enters the correction reply and the follow-up moves to a book. Stable
 retention through a later neutral turn is the next question.
+
+## 003 — hearing an update across silence
+
+The Python legacy branch stores episode metrics in `episodes.py` and explores
+remembered material in `dream.py`. Native Leo already revisits a moment on an
+inner tick, settling his presence, retention and chambers. The expert CLI now
+exposes that native operation with `--idle-before N` (0–4096). Ticks run once
+after birth or restoration, before any new human line. Zero is the default.
+A CLI test checks the persisted clock, a changed body, an identical expert
+bank and RNG, and exact continuation after saving the rested body.
+
+Run `python3 experiments/neoleo_silence.py /tmp/neo-silence-new` after
+`make neoleo`. Each of two scenes runs at three seeds. Leo hears a change
+(quiet to loud, or cold to warm), then the same intervening human line.
+From each resulting snapshot he receives a subject cue after 0 or 128 ticks,
+with the correction episode eligible or muted. All 24 probe replies, 24
+warmup replies and decision traces are in `experiments/neoleo_003/`.
+
+In the eligible zero-tick arms the cue itself (episode 5) and the intervening
+line (episode 4) each voted in all 64 internal decisions. The correction
+(episode 3) voted once, on the bell scene at seed 42. Withdrawal changed
+0/6 replies at either interval. Silence moved the combined expert score on
+all 64 matched selected tokens (maximum absolute difference 0.000219), and
+all six accepted replies remained identical. No eligible probe reply named
+the tested subject or its updated adjective. The narrowest next target is
+retrieval of a *prior* subject-bearing episode when the topic returns.

@@ -8,6 +8,16 @@ two tokens; four-head Q/K/V attention recalls whole episodes; six coupled
 chambers settle before speech; retention, presence, scars, the origin, lived
 moments, and silent inner movement persist in one permanently running body.
 
+## 2026-12-02 — Neo Leo 003: the missing correction vote
+
+The expert CLI can run Leo's native inner ticks before a restored dialogue.
+Six matched bodies heard a changed property and one intervening human line.
+On returning to the subject, the correction voted at one of 64 internal
+choices. The intervening line and the current cue voted at all 64. After
+128 inner ticks the combined scores moved, with identical accepted replies.
+The 24 probe answers and traces identify episode recruitment as the next
+place to work. See [Neo Leo 003](NEOLEO.md#003--hearing-an-update-across-silence).
+
 ## 2026-12-02 — recovered Neo Leo 002
 
 Oleg's dynamic parliament is back on the experimental branch. The new replay

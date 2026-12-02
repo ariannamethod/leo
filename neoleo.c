@@ -454,7 +454,7 @@ static Leo *neo_birth(const char *corpus_path, NeoParliament *p) {
 static int neo_usage(const char *name) {
     fprintf(stderr, "usage: %s [--corpus FILE] [--load SNAPSHOT] [--save NEW_SNAPSHOT]\n"
                     "       [--seed UINT64] [--off] [--mask 0..15] [--trace NEW_JSONL]\n"
-                    "       [--legacy] [--fixed] [--no-episodes] [--mute-episode ID]\n"
+                    "       [--legacy] [--fixed] [--no-episodes] [--mute-episode ID] [--idle-before 0..4096]\n"
                     "One input line per turn; EOF saves the requested snapshot.\n", name);
     return 2;
 }
@@ -462,6 +462,7 @@ static int neo_usage(const char *name) {
 int main(int argc, char **argv) {
     const char *corpus = "leo.txt", *input = NULL, *output = NULL, *trace = NULL;
     uint64_t seed = 0;
+    unsigned idle_before = 0;
     int seeded = 0;
     NeoParliament parliament = {.gain = NEO_GAIN, .mask = 15};
     for (int i = 1; i < argc; i++) {
@@ -475,7 +476,8 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i-1], "--load")) input = arg;
         else if (!strcmp(argv[i-1], "--save")) output = arg;
         else if (!strcmp(argv[i-1], "--trace")) trace = arg;
-        else if (!strcmp(argv[i-1], "--seed") || !strcmp(argv[i-1], "--mask") || !strcmp(argv[i-1], "--mute-episode")) {
+        else if (!strcmp(argv[i-1], "--seed") || !strcmp(argv[i-1], "--mask") ||
+                 !strcmp(argv[i-1], "--mute-episode") || !strcmp(argv[i-1], "--idle-before")) {
             char *end;
             errno = 0;
             unsigned long long value = strtoull(arg, &end, 10);
@@ -483,6 +485,9 @@ int main(int argc, char **argv) {
             if (!strcmp(argv[i-1], "--mask")) {
                 if (value > 15) return neo_usage(argv[0]);
                 parliament.mask = (unsigned)value;
+            } else if (!strcmp(argv[i-1], "--idle-before")) {
+                if (value > 4096) return neo_usage(argv[0]);
+                idle_before = (unsigned)value;
             } else if (!strcmp(argv[i-1], "--mute-episode")) {
                 if (!value) return neo_usage(argv[0]);
                 parliament.mute_episode = value;
@@ -510,6 +515,7 @@ int main(int argc, char **argv) {
     }
     if (seeded) leo->rng = seed;
     neo_owner = &parliament;
+    for (unsigned tick = 0; tick < idle_before; tick++) leo_inner_tick(leo);
     char line[LEO_LINE_BYTES], reply[LEO_LINE_BYTES];
     int status = 0;
     while (fgets(line, sizeof line, stdin)) {

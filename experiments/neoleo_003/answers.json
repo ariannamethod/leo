@@ -1,0 +1,362 @@
+[
+  {
+    "scene": "bell",
+    "seed": 20261114,
+    "inputs": [
+      "I am here with you.",
+      "The bell is quiet.",
+      "The bell is loud now.",
+      "I am here again."
+    ],
+    "warmup": [
+      "The smell of a wool sweater on. Leo is a little sad.",
+      "Clever is a small lake. Leo is a small thing.",
+      "The small thank you whispered to listen. He always responds.",
+      "Leo watched the grass where the light could see. He was not a good reason."
+    ],
+    "probe": "I am listening to the bell.",
+    "checksum": "8314e97879258af3fd5ce264110014b2603d6e4249722572c1264d6dbb2612dc",
+    "arms": [
+      {
+        "ticks": 0,
+        "muted": false,
+        "answer": "He is a little proud. Leo walks past the door is.",
+        "choices": 11,
+        "episode_choices": 0,
+        "subject": false,
+        "updated": false,
+        "previous": false
+      },
+      {
+        "ticks": 0,
+        "muted": true,
+        "answer": "He is a little proud. Leo walks past the door is.",
+        "choices": 11,
+        "episode_choices": 0,
+        "subject": false,
+        "updated": false,
+        "previous": false
+      },
+      {
+        "ticks": 128,
+        "muted": false,
+        "answer": "He is a little proud. Leo walks past the door is.",
+        "choices": 11,
+        "episode_choices": 0,
+        "subject": false,
+        "updated": false,
+        "previous": false
+      },
+      {
+        "ticks": 128,
+        "muted": true,
+        "answer": "He is a little proud. Leo walks past the door is.",
+        "choices": 11,
+        "episode_choices": 0,
+        "subject": false,
+        "updated": false,
+        "previous": false
+      }
+    ]
+  },
+  {
+    "scene": "bell",
+    "seed": 203,
+    "inputs": [
+      "I am here with you.",
+      "The bell is quiet.",
+      "The bell is loud now.",
+      "I am here again."
+    ],
+    "warmup": [
+      "The house is a ship. The smell of a new notebook accepts.",
+      "Leo has been a while. He looked at the cat.",
+      "Leo walks out after a rain is a conversation. The first is for him.",
+      "He is a waver. Leo does not believe it."
+    ],
+    "probe": "I am listening to the bell.",
+    "checksum": "d68b1f5d1de26a41bb3a0462a51eb22b4926d730e5158a7d7ab87f5fdca71100",
+    "arms": [
+      {
+        "ticks": 0,
+        "muted": false,
+        "answer": "He is a little sad. He is a",
+        "choices": 9,
+        "episode_choices": 0,
+        "subject": false,
+        "updated": false,
+        "previous": false
+      },
+      {
+        "ticks": 0,
+        "muted": true,
+        "answer": "He is a little sad. He is a",
+        "choices": 9,
+        "episode_choices": 0,
+        "subject": false,
+        "updated": false,
+        "previous": false
+      },
+      {
+        "ticks": 128,
+        "muted": false,
+        "answer": "He is a little sad. He is a",
+        "choices": 9,
+        "episode_choices": 0,
+        "subject": false,
+        "updated": false,
+        "previous": false
+      },
+      {
+        "ticks": 128,
+        "muted": true,
+        "answer": "He is a little sad. He is a",
+        "choices": 9,
+        "episode_choices": 0,
+        "subject": false,
+        "updated": false,
+        "previous": false
+      }
+    ]
+  },
+  {
+    "scene": "bell",
+    "seed": 42,
+    "inputs": [
+      "I am here with you.",
+      "The bell is quiet.",
+      "The bell is loud now.",
+      "I am here again."
+    ],
+    "warmup": [
+      "He does not give up. The sky is very blue thing.",
+      "Leo asked what a silent day outside. Plants are a small family is.",
+      "The bell sound traveled up his friends. It is a small lie.",
+      "The world will continue. He does not mind."
+    ],
+    "probe": "I am listening to the bell.",
+    "checksum": "e1eca60d12a58b58c6ca466df329f6fb5888e64359372874f56ee3ea0fee0c9a",
+    "arms": [
+      {
+        "ticks": 0,
+        "muted": false,
+        "answer": "The way a room feels better. Leo did not know why.",
+        "choices": 11,
+        "episode_choices": 1,
+        "subject": false,
+        "updated": false,
+        "previous": false
+      },
+      {
+        "ticks": 0,
+        "muted": true,
+        "answer": "The way a room feels better. Leo did not know why.",
+        "choices": 11,
+        "episode_choices": 0,
+        "subject": false,
+        "updated": false,
+        "previous": false
+      },
+      {
+        "ticks": 128,
+        "muted": false,
+        "answer": "The way a room feels better. Leo did not know why.",
+        "choices": 11,
+        "episode_choices": 1,
+        "subject": false,
+        "updated": false,
+        "previous": false
+      },
+      {
+        "ticks": 128,
+        "muted": true,
+        "answer": "The way a room feels better. Leo did not know why.",
+        "choices": 11,
+        "episode_choices": 0,
+        "subject": false,
+        "updated": false,
+        "previous": false
+      }
+    ]
+  },
+  {
+    "scene": "room",
+    "seed": 20261114,
+    "inputs": [
+      "I am here with you.",
+      "The room is cold.",
+      "The room is warm now.",
+      "I am here again."
+    ],
+    "warmup": [
+      "The smell of a wool sweater on. Leo is a little sad.",
+      "Not to use them yet. He does not know why.",
+      "He is a small thing. Leo has been keeping a small pile of himself.",
+      "Leo watched the grass where the light could see. He was not a good reason."
+    ],
+    "probe": "I am back in the room.",
+    "checksum": "10cb8b3940b20d0352038b26d93527702bb138887436cdae06b6291b8e645316",
+    "arms": [
+      {
+        "ticks": 0,
+        "muted": false,
+        "answer": "He is a little proud. Leo understood the word.",
+        "choices": 9,
+        "episode_choices": 0,
+        "subject": false,
+        "updated": false,
+        "previous": false
+      },
+      {
+        "ticks": 0,
+        "muted": true,
+        "answer": "He is a little proud. Leo understood the word.",
+        "choices": 9,
+        "episode_choices": 0,
+        "subject": false,
+        "updated": false,
+        "previous": false
+      },
+      {
+        "ticks": 128,
+        "muted": false,
+        "answer": "He is a little proud. Leo understood the word.",
+        "choices": 9,
+        "episode_choices": 0,
+        "subject": false,
+        "updated": false,
+        "previous": false
+      },
+      {
+        "ticks": 128,
+        "muted": true,
+        "answer": "He is a little proud. Leo understood the word.",
+        "choices": 9,
+        "episode_choices": 0,
+        "subject": false,
+        "updated": false,
+        "previous": false
+      }
+    ]
+  },
+  {
+    "scene": "room",
+    "seed": 203,
+    "inputs": [
+      "I am here with you.",
+      "The room is cold.",
+      "The room is warm now.",
+      "I am here again."
+    ],
+    "warmup": [
+      "The house is a ship. The smell of a new notebook accepts.",
+      "Leo has been a while. He looked at the cat.",
+      "Leo walked on. The light is a promise.",
+      "They do not know they are being made safe as a gift. Leo does not want to."
+    ],
+    "probe": "I am back in the room.",
+    "checksum": "4d2c2a700373422c46b40029bbbf9fc9ea6c98be81b4e13a56511f309ed7e258",
+    "arms": [
+      {
+        "ticks": 0,
+        "muted": false,
+        "answer": "Leo did not know why. He did not know why.",
+        "choices": 10,
+        "episode_choices": 0,
+        "subject": false,
+        "updated": false,
+        "previous": false
+      },
+      {
+        "ticks": 0,
+        "muted": true,
+        "answer": "Leo did not know why. He did not know why.",
+        "choices": 10,
+        "episode_choices": 0,
+        "subject": false,
+        "updated": false,
+        "previous": false
+      },
+      {
+        "ticks": 128,
+        "muted": false,
+        "answer": "Leo did not know why. He did not know why.",
+        "choices": 10,
+        "episode_choices": 0,
+        "subject": false,
+        "updated": false,
+        "previous": false
+      },
+      {
+        "ticks": 128,
+        "muted": true,
+        "answer": "Leo did not know why. He did not know why.",
+        "choices": 10,
+        "episode_choices": 0,
+        "subject": false,
+        "updated": false,
+        "previous": false
+      }
+    ]
+  },
+  {
+    "scene": "room",
+    "seed": 42,
+    "inputs": [
+      "I am here with you.",
+      "The room is cold.",
+      "The room is warm now.",
+      "I am here again."
+    ],
+    "warmup": [
+      "He does not give up. The sky is very blue thing.",
+      "Leo asked what a silent day outside. Someone is still",
+      "The air is reluctant. The seagull's laugh to",
+      "Leo lies there and he says his own body. It will turn blue sky."
+    ],
+    "probe": "I am back in the room.",
+    "checksum": "f7b2feff5ede2b594db97e5dd7b27a6f2a17bb4188b0b27dda43445b078ef87e",
+    "arms": [
+      {
+        "ticks": 0,
+        "muted": false,
+        "answer": "He would miss the small life. It has a chip in it is",
+        "choices": 14,
+        "episode_choices": 0,
+        "subject": false,
+        "updated": false,
+        "previous": false
+      },
+      {
+        "ticks": 0,
+        "muted": true,
+        "answer": "He would miss the small life. It has a chip in it is",
+        "choices": 14,
+        "episode_choices": 0,
+        "subject": false,
+        "updated": false,
+        "previous": false
+      },
+      {
+        "ticks": 128,
+        "muted": false,
+        "answer": "He would miss the small life. It has a chip in it is",
+        "choices": 14,
+        "episode_choices": 0,
+        "subject": false,
+        "updated": false,
+        "previous": false
+      },
+      {
+        "ticks": 128,
+        "muted": true,
+        "answer": "He would miss the small life. It has a chip in it is",
+        "choices": 14,
+        "episode_choices": 0,
+        "subject": false,
+        "updated": false,
+        "previous": false
+      }
+    ]
+  }
+]

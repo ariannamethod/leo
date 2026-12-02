@@ -14,6 +14,7 @@ neoleo: neoleo.c leo.c
 
 .PHONY: neoleo test-neoleo
 
-test-neoleo: tests/neoleo_test.c neoleo.c leo.c
+test-neoleo: neoleo tests/neoleo_test.c neoleo.c leo.c
 	$(CC) $(CFLAGS) tests/neoleo_test.c -lm -pthread -o neoleo-test
 	./neoleo-test
+	python3 tests/neoleo_idle.py
