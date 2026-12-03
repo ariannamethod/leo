@@ -18,6 +18,7 @@ static void neo_choice(void *, uint16_t);
 #define NEO_SEATS 8
 #define NEO_EPISODES 32
 #define NEO_EPISODE_TOKENS 256
+#define NEO_REPLAY_INTERVAL 32u
 #define NEO_GAIN 0.75f
 
 /* Each reader accumulates directional co-occurrences at one time scale.
@@ -77,15 +78,20 @@ static void neo_prediction(const NeoExpert *e, const float *context, float *out)
     leo_normalize(out, LEO_DIM);
 }
 
-static void neo_observe(NeoExpert *e, const float *context, const float *target) {
+typedef enum { NEO_CORPUS, NEO_HUMAN, NEO_REPLAY } NeoExposure;
+
+static void neo_observe(NeoExpert *e, const float *context, const float *target, NeoExposure source) {
     if (leo_norm(context, LEO_DIM) < 0.1f ||
         leo_norm(target, LEO_DIM) < 0.1f || e->observations == UINT64_MAX) return;
-    float prediction[LEO_DIM];
-    neo_prediction(e, context, prediction);
-    float quality = leo_cosine(prediction, target, LEO_DIM);
-    e->observations++;
+    if (source != NEO_REPLAY) e->observations++;
+    if (!e->observations) return;
     float rate = 1.0f / (float)(e->observations < 4096 ? e->observations : 4096);
-    e->quality += rate * (quality - e->quality);
+    if (source != NEO_REPLAY) {
+        float prediction[LEO_DIM];
+        neo_prediction(e, context, prediction);
+        float quality = leo_cosine(prediction, target, LEO_DIM);
+        e->quality += rate * (quality - e->quality);
+    }
     for (int row = 0; row < LEO_DIM; row++)
         for (int col = 0; col < LEO_DIM; col++) {
             float joint = target[row] * context[col];
@@ -100,7 +106,7 @@ static void neo_advance(float *context, const float *token, int seat) {
 }
 
 static void neo_hear_ids(NeoParliament *p, const Leo *leo,
-                         const uint16_t *ids, int count, int birth) {
+                         const uint16_t *ids, int count, NeoExposure source) {
     float context[NEO_READERS][LEO_DIM] = {{0}};
     for (int i = 0; i < count; i++) {
         if (ids[i] >= leo->model.bpe.vocab) continue;
@@ -111,11 +117,32 @@ static void neo_hear_ids(NeoParliament *p, const Leo *leo,
             float query[LEO_DIM];
             memcpy(query, context[e], sizeof query);
             leo_normalize(query, LEO_DIM);
-            neo_observe(&p->memory.expert[e], query, token->semantic);
+            neo_observe(&p->memory.expert[e], query, token->semantic, source);
             neo_advance(context[e], token->semantic, e);
-            if (!birth) neo_advance(p->memory.expert[e].heard, token->semantic, e);
+            if (source == NEO_HUMAN) neo_advance(p->memory.expert[e].heard, token->semantic, e);
         }
     }
+}
+
+/* A sleeping body supplies the query. One bank entry can rehearse its
+ * original sequence in the continuing readers, at their existing learning rate. */
+static int neo_inner_tick(Leo *leo, NeoParliament *p, int consolidate) {
+    leo_inner_tick(leo);
+    if (!consolidate || leo->inner_ticks % NEO_REPLAY_INTERVAL) return -1;
+    int best = -1;
+    float best_match = 0.0f;
+    for (unsigned i = 0; i < p->memory.episode_count; i++) {
+        const NeoEpisode *ep = &p->memory.episode[i];
+        if (ep->count < 2) continue;
+        float match = 0.5f * (leo_cosine(ep->key, leo->presence, LEO_DIM) +
+                              leo_cosine(ep->key, leo->retention, LEO_DIM));
+        if (match > best_match) { best_match = match; best = (int)i; }
+    }
+    if (best >= 0) {
+        const NeoEpisode *ep = &p->memory.episode[best];
+        neo_hear_ids(p, leo, ep->token, ep->count, NEO_REPLAY);
+    }
+    return best;
 }
 
 static int neo_bootstrap(NeoParliament *p, const Leo *leo,
@@ -124,7 +151,7 @@ static int neo_bootstrap(NeoParliament *p, const Leo *leo,
     uint16_t *ids = malloc((length + 1) * sizeof *ids);
     if (!ids) return 0;
     int n = leo_bpe_encode(&leo->model.bpe, text, (int)length, ids, (int)length);
-    neo_hear_ids(p, leo, ids, n, 1);
+    neo_hear_ids(p, leo, ids, n, NEO_CORPUS);
     free(ids);
     return n > 0;
 }
@@ -224,7 +251,7 @@ static void neo_hear_line(NeoParliament *p, const Leo *leo, const char *line) {
                            (int)strlen(line), ids, LEO_LINE_BYTES);
     p->prior_id = 0;
     if (!n) return;
-    neo_hear_ids(p, leo, ids, n, 0);
+    neo_hear_ids(p, leo, ids, n, NEO_HUMAN);
     NeoMemory *m = &p->memory;
     if (m->human_turns == UINT64_MAX) return;
     NeoEpisode ep = {.id = ++m->human_turns};
@@ -533,7 +560,7 @@ static int neo_load(Leo *leo, NeoParliament *p, const char *path) {
     p->memory = memory;
     p->prior_id = 0;
     leo_heard_replay(leo);
-    leo_origin_moment(leo);
+    /* Expert snapshots already contain the lived bank, including pre-fix rings. */
     return 1;
 }
 
@@ -562,7 +589,7 @@ static int neo_usage(const char *name) {
     fprintf(stderr, "usage: %s [--corpus FILE] [--load SNAPSHOT] [--save NEW_SNAPSHOT]\n"
                     "       [--seed UINT64] [--off] [--mask 0..15] [--trace NEW_JSONL]\n"
                     "       [--fixed] [--no-episodes] [--mute-episode ID] [--idle-before 0..4096]\n"
-                    "       [--field-opening | --assembly-002 | --legacy]\n"
+                    "       [--no-consolidation] [--field-opening | --assembly-002 | --legacy]\n"
                     "One input line per turn; EOF saves the requested snapshot.\n", name);
     return 2;
 }
@@ -572,7 +599,7 @@ int main(int argc, char **argv) {
     uint64_t seed = 0;
     unsigned idle_before = 0;
     int seeded = 0;
-    int route_set = 0;
+    int route_set = 0, consolidate = 1;
     NeoParliament parliament = {.gain = NEO_GAIN, .mask = 15, .field_opening = 1, .recall_prior = 1};
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "--off")) { parliament.gain = 0; continue; }
@@ -585,6 +612,7 @@ int main(int argc, char **argv) {
             parliament.field_opening = !strcmp(argv[i], "--field-opening");
             continue;
         }
+        if (!strcmp(argv[i], "--no-consolidation")) { consolidate = 0; continue; }
         if (!strcmp(argv[i], "--fixed")) { parliament.fixed = 1; continue; }
         if (!strcmp(argv[i], "--no-episodes")) { parliament.no_episodes = 1; continue; }
         if (i + 1 >= argc) return neo_usage(argv[0]);
@@ -632,7 +660,14 @@ int main(int argc, char **argv) {
     }
     if (seeded) leo->rng = seed;
     neo_owner = &parliament;
-    for (unsigned tick = 0; tick < idle_before; tick++) leo_inner_tick(leo);
+    unsigned replay_count[NEO_EPISODES] = {0};
+    for (unsigned tick = 0; tick < idle_before; tick++) {
+        int slot = neo_inner_tick(leo, &parliament, consolidate && !route_set);
+        if (slot >= 0) replay_count[slot]++;
+    }
+    for (unsigned i = 0; i < parliament.memory.episode_count; i++)
+        if (replay_count[i]) fprintf(stderr, "neoleo: consolidated episode=%llu replays=%u\n",
+            (unsigned long long)parliament.memory.episode[i].id, replay_count[i]);
     char line[LEO_LINE_BYTES], reply[LEO_LINE_BYTES];
     int status = 0;
     while (fgets(line, sizeof line, stdin)) {

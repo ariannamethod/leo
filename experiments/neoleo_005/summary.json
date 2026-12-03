@@ -1,0 +1,32 @@
+{
+  "body_only": {
+    "history_changes": {
+      "on_topic": 3,
+      "other_topic": 3
+    },
+    "history_pairs_per_cue": 6,
+    "cue_changes": 10,
+    "cue_pairs": 12,
+    "subject_named_on_topic": 2,
+    "updated_named_on_topic": 1,
+    "previous_named_on_topic": 0
+  },
+  "consolidated": {
+    "history_changes": {
+      "on_topic": 3,
+      "other_topic": 3
+    },
+    "history_pairs_per_cue": 6,
+    "cue_changes": 10,
+    "cue_pairs": 12,
+    "subject_named_on_topic": 2,
+    "updated_named_on_topic": 1,
+    "previous_named_on_topic": 0
+  },
+  "replay": {
+    "changed_replies": 0,
+    "pairs": 24,
+    "first_eligible_same_token": 24,
+    "first_eligible_changed_delta": 24
+  }
+}

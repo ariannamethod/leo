@@ -30,10 +30,18 @@ with TemporaryDirectory() as tmp:
     a, memory_a, body_a = inspect(single)
     b, memory_b, body_b = inspect(resumed)
     assert b[7] == a[7] + 128 and b[6] == a[6] and b[9] == a[9]
-    assert memory_a == memory_b and body_a != body_b
+    assert memory_a != memory_b and body_a != body_b
+    body_only = root/"body-only"
+    run(["--load", start, "--idle-before", "128", "--no-consolidation", "--save", body_only])
+    _, control_memory, control_body = inspect(body_only)
+    assert control_memory == memory_a and control_body == body_b
+    split, whole = root/"split", root/"whole"
+    run(["--load", start, "--idle-before", "73", "--save", split])
+    run(["--load", split, "--idle-before", "55", "--save", whole])
+    assert whole.read_bytes() == resumed.read_bytes()
     prompt = "I am here again.\n"
     direct = run(["--load", start, "--idle-before", "128"], prompt).stdout
     assert direct == run(["--load", resumed], prompt).stdout
     assert run(["--load", start], prompt).stdout == run(["--load", start, "--idle-before", "0"], prompt).stdout
     assert run(["--idle-before", "4097"], check=False).returncode == 2
-print("Neo Leo idle: clock, body, heard memory, RNG and resumed reply pass.")
+print("Neo Leo idle: clock, body, consolidation, split sleep, RNG and resumed reply pass.")

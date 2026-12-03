@@ -13,7 +13,7 @@ static void directional_learning(void) {
     actual[1] = 1;
     neo_prediction(&e, previous, prediction);
     assert(prediction[1] == 0);
-    neo_observe(&e, previous, actual);
+    neo_observe(&e, previous, actual, NEO_HUMAN);
     neo_prediction(&e, previous, prediction);
     assert(prediction[1] > 0.99f && prediction[0] == 0);
     /* Reversing a transition must not silently learn its reverse. */
@@ -156,6 +156,103 @@ static void prior_recall_test(Leo *leo) {
     assert(!strcmp(surface, "       ok"));
 }
 
+static void consolidation_test(const char *corpus) {
+    NeoParliament p = {0};
+    Leo *leo = neo_birth(corpus, &p);
+    assert(leo);
+    leo->inner_ticks = NEO_REPLAY_INTERVAL - 1;
+    assert(neo_inner_tick(leo, &p, 1) < 0); /* No human history at birth. */
+    neo_hear_line(&p, leo, "The bell is quiet.");
+    neo_hear_line(&p, leo, "The room is warm.");
+    NeoParliament unrehearsed = p;
+    NeoMemory before = p.memory;
+    uint64_t rng = leo->rng;
+    memcpy(leo->presence, p.memory.episode[1].key, sizeof leo->presence);
+    memcpy(leo->retention, leo->presence, sizeof leo->retention);
+    for (unsigned t = 1; t < NEO_REPLAY_INTERVAL; t++) assert(neo_inner_tick(leo, &p, 1) < 0);
+    assert(!memcmp(&p.memory, &before, sizeof before));
+    assert(neo_inner_tick(leo, &p, 1) == 1);
+    assert(leo->rng == rng);
+    for (int e = 0; e < NEO_READERS; e++) {
+        NeoExpert *reader = &p.memory.expert[e];
+        assert(memcmp(reader->association, before.expert[e].association, sizeof reader->association));
+        memcpy(before.expert[e].association, reader->association, sizeof reader->association);
+    }
+    /* Rehearsal changes only acquired associations, including at higher idle ages. */
+    assert(!memcmp(&p.memory, &before, sizeof before));
+    for (int i = 0; i < NEO_EPISODES; i++) {
+        neo_hear_line(&p, leo, "I am here.");
+        neo_hear_line(&unrehearsed, leo, "I am here.");
+    }
+    assert(!memcmp(p.memory.episode, unrehearsed.memory.episode, sizeof p.memory.episode));
+    for (unsigned i = 0; i < NEO_EPISODES; i++) assert(p.memory.episode[i].id > 2);
+    for (int e = 0; e < NEO_READERS; e++) {
+        const NeoExpert *reader = &p.memory.expert[e];
+        assert(memcmp(reader->association, unrehearsed.memory.expert[e].association, sizeof reader->association));
+    }
+    finish(leo);
+}
+
+static void school_across_sleep(const char *corpus, const char *path) {
+    NeoParliament live = {.gain=NEO_GAIN, .mask=15, .field_opening=1, .recall_prior=1};
+    NeoParliament resumed = live;
+    Leo *a = neo_birth(corpus, &live), *b = neo_birth(corpus, &resumed);
+    assert(a && b);
+    char answer[LEO_LINE_BYTES];
+    neo_owner = &live;
+    neo_hear_line(&live, a, "Velun.");
+    leo_respond(a, "Velun.", answer, sizeof answer);
+    assert(!strcmp(answer, "Velun?"));
+    assert(neo_save(a, &live, path) && neo_load(b, &resumed, path));
+    for (int i = 0; i < 128; i++) neo_inner_tick(b, &resumed, 1);
+    assert(!strcmp(b->school.pending, "velun") && leo_school_glyph(b, "velun") < 0);
+    neo_owner = &resumed;
+    neo_hear_line(&resumed, b, "Light.");
+    leo_respond(b, "Light.", answer, sizeof answer);
+    assert(!b->school.pending[0] && leo_school_glyph(b, "velun") == leo_glyph_seed("light"));
+    finish(a);
+    finish(b);
+    unlink(path);
+    neo_owner = NULL;
+}
+
+static void full_bank_resume(const char *corpus, const char *path) {
+    NeoParliament live = {.gain=NEO_GAIN, .mask=15, .field_opening=1, .recall_prior=1};
+    NeoParliament copy = live;
+    Leo *a = neo_birth(corpus, &live), *b = neo_birth(corpus, &copy);
+    assert(a && b);
+    neo_owner = &live;
+    for (int turn = 0; turn < 105; turn++) {
+        char reply[LEO_LINE_BYTES];
+        const char *line = turn % 2 ? "The bell is quiet." : "The room is warm.";
+        neo_hear_line(&live, a, line);
+        leo_respond(a, line, reply, sizeof reply);
+    }
+    assert(a->n_moment == LEO_MOMENTS && a->moment_cursor > 0);
+    assert(neo_save(a, &live, path) && neo_load(b, &copy, path));
+    assert(!memcmp(a->moment, b->moment, sizeof a->moment));
+    assert(a->moment[0].kind == 3);
+    unlink(path);
+    /* Old expert snapshots can already have spent their origin slot. */
+    a->moment[0] = a->moment[1];
+    assert(neo_save(a, &live, path));
+    finish(b);
+    b = neo_birth(corpus, &copy);
+    assert(b && neo_load(b, &copy, path));
+    assert(!memcmp(a->moment, b->moment, sizeof a->moment));
+    for (int tick = 0; tick < 128; tick++) {
+        leo_inner_tick(a);
+        leo_inner_tick(b);
+    }
+    assert(!memcmp(a->presence, b->presence, sizeof a->presence));
+    assert(!memcmp(a->retention, b->retention, sizeof a->retention));
+    assert(a->rng == b->rng && a->inner_ticks == b->inner_ticks);
+    finish(a);
+    finish(b);
+    unlink(path);
+    neo_owner = NULL;
+}
+
 int main(void) {
     assembly_test();
     directional_learning();
@@ -172,6 +269,9 @@ int main(void) {
       "The room is warm. I am here with Leo. I hear the bell. The bell is loud. "
       "Leo likes the light. The light is warm. I am listening to you.\n", f);
     assert(!fclose(f));
+    full_bank_resume(corpus, saved);
+    consolidation_test(corpus);
+    school_across_sleep(corpus, saved);
     NeoParliament control={.gain=NEO_GAIN,.mask=15}, off={.gain=0,.mask=15};
     Leo *a=neo_birth(corpus,&control), *b=neo_birth(corpus,&off);
     assert(a&&b);

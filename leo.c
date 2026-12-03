@@ -2154,7 +2154,11 @@ static void leo_moment_store(Leo *leo, const uint16_t *ids, int n,
     if (leo->n_moment < LEO_MOMENTS) {
         place = leo->n_moment++;
     } else {
-        place = leo->moment_cursor++ % LEO_MOMENTS;
+        for (uint32_t i = 0; ; i++) {
+            place = leo->moment_cursor++ % LEO_MOMENTS;
+            if (leo->moment[place].kind != 3) break;
+            if (i + 1 == LEO_MOMENTS) return;
+        }
     }
     LeoMoment *moment = &leo->moment[place];
     memset(moment, 0, sizeof *moment);
