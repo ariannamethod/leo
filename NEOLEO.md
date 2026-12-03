@@ -241,3 +241,78 @@ of it.” With the episode muted Leo said “He would miss the small life. The
 room is full of leaves.” The correction reached the vote in every eligible
 choice. The updated property reached zero of six accepted replies.
 [Full replies and traces](experiments/neoleo_004/)
+
+## 005 — what the body rehearses in silence
+
+The old Python README already placed the mother and child in the street.
+The child's words reach her. What she says belongs to the person who has
+lived that day. Klaus gives this distinction an unusually clear implementation.
+At a fresh exhale, soma and a small MetaKlaus term set the opening scores.
+With a preceding exhale, his own last words also enter the next one. HAiKU
+carries the exchange past the public poem into an inner answer, three rings
+of reflection and sometimes a dream. Its recorded 24-turn evening lets us
+hear a dream friend's line return when the opening question comes back.
+[Python Leo](https://github.com/ariannamethod/leo/blob/46d2395aa0bb17a8e928a047eca3e9a1f8329700/README.md#L95-L117) ·
+[Klaus](https://github.com/ariannamethod/klaus.c/blob/6fad88329538f0a820d5266796d456c9133559c6/klaus.c#L2687-L2736) ·
+[HAiKU's evening](https://github.com/ariannamethod/haiku.aml/blob/da750619bf781f505c8242928fb4db07b46c0945/examples/evolution.txt)
+
+Neo Leo can now consolidate expert associations during an explicit idle
+interval. Every 32nd lifetime tick, after Leo's native inner tick has settled
+the body, presence and retention each contribute half of the cosine score
+for the entries in the heard episode bank. The strongest positive match
+with at least two tokens can replay. Repeated selection is possible. The four
+readers revisit its original token order at their existing online learning
+rate. Only their association matrices change during this rehearsal. Human
+turns, heard traces and the readers' measured prediction quality still count
+actual exposure. The existing v2 snapshot carries the resulting matrices.
+
+Use `--idle-before 128` for four replay opportunities. The CLI reports the
+selected episode IDs and their replay counts. `--no-consolidation` runs the
+same native inner ticks with expert rehearsal disabled. Historical router
+flags also select their original body-only idle behavior. The program
+advances idle time explicitly. Closing a process and reopening it splits an
+interval exactly, including a split between two replay boundaries.
+
+A review on #258 identified a different event at restart. Once all 192
+native moment slots filled, the circular writer could evict the permanent
+origin, and loading an expert snapshot could then replace a conversational
+moment with a freshly created origin. The live writer now skips the origin.
+A previously saved expert bank resumes byte for byte, including an old full
+ring that has already lost that moment. The regression reproduces the former
+mismatch after 105 real turns. [Review](https://github.com/ariannamethod/leo/pull/258#discussion_r4776832457)
+
+Reproduce the crossed histories with `make neoleo` and
+`python3 experiments/neoleo_experience.py /tmp/neo-005-new`. Each history
+contains both descriptions of the bell or room. Their order changes. The same
+neutral human line follows. At three seeds, each of the twelve resulting
+bodies receives 128 inner ticks twice, once with consolidation and once with
+native settling alone. Both receive each of two present cues with the same
+probe RNG. The two probes differ by a single noun. The archive includes
+warmups, all 48 replies, snapshot hashes, replay counts and vote traces.
+
+| Matched comparison | Different spoken replies |
+| --- | ---: |
+| Reverse the history, same on-topic cue and RNG | 3 / 6 |
+| Reverse the history, same other-topic cue and RNG | 3 / 6 |
+| Change just the noun in the cue, same history and RNG | 10 / 12 |
+| Enable expert rehearsal, same history, cue, native body and RNG | 0 / 24 |
+
+The first three counts matched across the two idle modes. At the first eligible
+decision in each of the 24 rehearsal pairs, the selected token matched and its
+combined expert score differed. Each pair also had the same sampled opening
+prefix. In all twelve pre-probe comparisons the native body hashes matched and
+the expert memory hashes differed. A separate test retains the association
+difference even after 32 further human turns have evicted the rehearsed episodes.
+
+In every bell history, all four replays selected the quiet bell. In every room
+history, all four selected the cold room. This held in both temporal orders.
+On-topic, the newest adjective occurred in 1/12 replies and the previous
+adjective in 0/12, in each idle mode. The single match described a quiet joy.
+At seed 203 Leo answered the same bell cue with “The air is electric. He was a
+little sad.” when loud came last, and “The world is a quiet joy. That is a kind
+of dark.” when quiet came last.
+
+School has its own test across this boundary. On a small corpus, “Velun.”
+elicits “Velun?” before saving. The question stays open through restoration
+and 128 inner ticks. Hearing “Light.” then binds the new word to the light glyph.
+[Full replies and votes](experiments/neoleo_005/)

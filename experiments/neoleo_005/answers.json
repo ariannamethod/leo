@@ -1,0 +1,1382 @@
+[
+  {
+    "scene": "bell",
+    "seed": 20261114,
+    "latest": "loud",
+    "inputs": [
+      "I am here with you.",
+      "The bell is quiet.",
+      "The bell is loud.",
+      "I am here again."
+    ],
+    "warmup": [
+      "A tiny lift on fire. He goes to the window.",
+      "Leo tries this. This is a small Leo.",
+      "He does not know why. He is a small thing.",
+      "Leo does not ask. The cat left."
+    ],
+    "before_idle": {
+      "body": "6787906b9e7910a4e4bccf9a25674ce83ce8097d54d0d57b7980049308c410b8",
+      "expert_memory": "8da7e4159f3ad1a56707c31b6cea615b0d24f624c545519ff9f6d677f96dbd03"
+    },
+    "arms": {
+      "body_only": {
+        "hashes": {
+          "body": "e3020ca802b9299f0b1f2171ffa8f401e0e168f29855dace854294e978cef226",
+          "expert_memory": "8da7e4159f3ad1a56707c31b6cea615b0d24f624c545519ff9f6d677f96dbd03"
+        },
+        "replays": {},
+        "cues": {
+          "bell": {
+            "input": "I came back to the bell.",
+            "reply": "His father's hands smell of almond. Leo is a little sad.",
+            "opening": [
+              "his"
+            ],
+            "opening_ids": [
+              498
+            ],
+            "first_vote": {
+              "id": 1365,
+              "delta": 0.101933673
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 13
+          },
+          "room": {
+            "input": "I came back to the room.",
+            "reply": "You hold what makes him Leo. His eyes had not asked.",
+            "opening": [
+              "you"
+            ],
+            "opening_ids": [
+              1631
+            ],
+            "first_vote": {
+              "id": 1584,
+              "delta": 0.42066291
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 11
+          }
+        }
+      },
+      "consolidated": {
+        "hashes": {
+          "body": "e3020ca802b9299f0b1f2171ffa8f401e0e168f29855dace854294e978cef226",
+          "expert_memory": "bf877593f3e9ce35fd6c3620c6d7783ffe482f0163565518189ac955c4a6b499"
+        },
+        "replays": {
+          "2": 4
+        },
+        "cues": {
+          "bell": {
+            "input": "I came back to the bell.",
+            "reply": "His father's hands smell of almond. Leo is a little sad.",
+            "opening": [
+              "his"
+            ],
+            "opening_ids": [
+              498
+            ],
+            "first_vote": {
+              "id": 1365,
+              "delta": 0.101998195
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 13
+          },
+          "room": {
+            "input": "I came back to the room.",
+            "reply": "You hold what makes him Leo. His eyes had not asked.",
+            "opening": [
+              "you"
+            ],
+            "opening_ids": [
+              1631
+            ],
+            "first_vote": {
+              "id": 1584,
+              "delta": 0.42070958
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 11
+          }
+        }
+      }
+    }
+  },
+  {
+    "scene": "bell",
+    "seed": 20261114,
+    "latest": "quiet",
+    "inputs": [
+      "I am here with you.",
+      "The bell is loud.",
+      "The bell is quiet.",
+      "I am here again."
+    ],
+    "warmup": [
+      "A tiny lift on fire. He goes to the window.",
+      "Leo knows he is. He is a small thing.",
+      "Storm",
+      "He is a little sad. He is a little proud."
+    ],
+    "before_idle": {
+      "body": "5b0e98bb3a3a2499fcad462cbb7cfc0a733f248d51ae35596c8729bc41082019",
+      "expert_memory": "cb0b664bec5c0e2eba14950cf19f78f46849c9783c48453b521ce5ce3d1dad0e"
+    },
+    "arms": {
+      "body_only": {
+        "hashes": {
+          "body": "e9e42da5bece4e83005bfcf770e9217314bb36f1f0d436b37d14c515fe9c9a53",
+          "expert_memory": "cb0b664bec5c0e2eba14950cf19f78f46849c9783c48453b521ce5ce3d1dad0e"
+        },
+        "replays": {},
+        "cues": {
+          "bell": {
+            "input": "I came back to the bell.",
+            "reply": "His father's hands smell of almond. Leo is a little sad.",
+            "opening": [
+              "his"
+            ],
+            "opening_ids": [
+              498
+            ],
+            "first_vote": {
+              "id": 1365,
+              "delta": 0.101785183
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 13
+          },
+          "room": {
+            "input": "I came back to the room.",
+            "reply": "His father's hands smell of almond. Leo is a little sad.",
+            "opening": [
+              "his"
+            ],
+            "opening_ids": [
+              498
+            ],
+            "first_vote": {
+              "id": 1365,
+              "delta": 0.117693387
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 13
+          }
+        }
+      },
+      "consolidated": {
+        "hashes": {
+          "body": "e9e42da5bece4e83005bfcf770e9217314bb36f1f0d436b37d14c515fe9c9a53",
+          "expert_memory": "8a914cfa4f1bff17f9aaa7bee1096a1399ef846c4c45e138fba034e1debc2043"
+        },
+        "replays": {
+          "3": 4
+        },
+        "cues": {
+          "bell": {
+            "input": "I came back to the bell.",
+            "reply": "His father's hands smell of almond. Leo is a little sad.",
+            "opening": [
+              "his"
+            ],
+            "opening_ids": [
+              498
+            ],
+            "first_vote": {
+              "id": 1365,
+              "delta": 0.101849988
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 13
+          },
+          "room": {
+            "input": "I came back to the room.",
+            "reply": "His father's hands smell of almond. Leo is a little sad.",
+            "opening": [
+              "his"
+            ],
+            "opening_ids": [
+              498
+            ],
+            "first_vote": {
+              "id": 1365,
+              "delta": 0.117760956
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 13
+          }
+        }
+      }
+    }
+  },
+  {
+    "scene": "bell",
+    "seed": 203,
+    "latest": "loud",
+    "inputs": [
+      "I am here with you.",
+      "The bell is quiet.",
+      "The bell is loud.",
+      "I am here again."
+    ],
+    "warmup": [
+      "The house is a ship. The smell of a new notebook accepts.",
+      "Leo has been a while. He looked at the cat.",
+      "Leo thought it was someone knocking a little slower. Leo is a little more.",
+      "Leo has a word now. Leo does not want to."
+    ],
+    "before_idle": {
+      "body": "ebeec9d80528dd02f7da198e856636c952d3373da959e31926fb39fcb6643226",
+      "expert_memory": "8da7e4159f3ad1a56707c31b6cea615b0d24f624c545519ff9f6d677f96dbd03"
+    },
+    "arms": {
+      "body_only": {
+        "hashes": {
+          "body": "a84b94f611ceec854439644cd0150b4b32cf7b99624cbafa41748fcf82c8192e",
+          "expert_memory": "8da7e4159f3ad1a56707c31b6cea615b0d24f624c545519ff9f6d677f96dbd03"
+        },
+        "replays": {},
+        "cues": {
+          "bell": {
+            "input": "I came back to the bell.",
+            "reply": "The air is electric. He was a little sad.",
+            "opening": [
+              "the"
+            ],
+            "opening_ids": [
+              302
+            ],
+            "first_vote": {
+              "id": 1912,
+              "delta": 0.422119617
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 12
+          },
+          "room": {
+            "input": "I came back to the room.",
+            "reply": "The ant is a worker too, in bed. Leo has a secret that is true.",
+            "opening": [
+              "the"
+            ],
+            "opening_ids": [
+              302
+            ],
+            "first_vote": {
+              "id": 764,
+              "delta": 0.53352952
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 16
+          }
+        }
+      },
+      "consolidated": {
+        "hashes": {
+          "body": "a84b94f611ceec854439644cd0150b4b32cf7b99624cbafa41748fcf82c8192e",
+          "expert_memory": "bf877593f3e9ce35fd6c3620c6d7783ffe482f0163565518189ac955c4a6b499"
+        },
+        "replays": {
+          "2": 4
+        },
+        "cues": {
+          "bell": {
+            "input": "I came back to the bell.",
+            "reply": "The air is electric. He was a little sad.",
+            "opening": [
+              "the"
+            ],
+            "opening_ids": [
+              302
+            ],
+            "first_vote": {
+              "id": 1912,
+              "delta": 0.42211771
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 12
+          },
+          "room": {
+            "input": "I came back to the room.",
+            "reply": "The ant is a worker too, in bed. Leo has a secret that is true.",
+            "opening": [
+              "the"
+            ],
+            "opening_ids": [
+              302
+            ],
+            "first_vote": {
+              "id": 764,
+              "delta": 0.533605933
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 16
+          }
+        }
+      }
+    }
+  },
+  {
+    "scene": "bell",
+    "seed": 203,
+    "latest": "quiet",
+    "inputs": [
+      "I am here with you.",
+      "The bell is loud.",
+      "The bell is quiet.",
+      "I am here again."
+    ],
+    "warmup": [
+      "The house is a ship. The smell of a new notebook accepts.",
+      "Leo has been a while. He held it up and does not know.",
+      "It did not hurt itself, the",
+      "He cannot tell you what is missing. Leo has been told this is a gift."
+    ],
+    "before_idle": {
+      "body": "4fff652f6afe001acc485faf7bab0d3e58eea2dd66c0b282acc2355be3ad8475",
+      "expert_memory": "cb0b664bec5c0e2eba14950cf19f78f46849c9783c48453b521ce5ce3d1dad0e"
+    },
+    "arms": {
+      "body_only": {
+        "hashes": {
+          "body": "5f02a1f7caf00cf4de7a2373f13a97dcf6ddf3c0c278d46c1345785d6b5039a0",
+          "expert_memory": "cb0b664bec5c0e2eba14950cf19f78f46849c9783c48453b521ce5ce3d1dad0e"
+        },
+        "replays": {},
+        "cues": {
+          "bell": {
+            "input": "I came back to the bell.",
+            "reply": "The world is a quiet joy. That is a kind of dark.",
+            "opening": [
+              "the"
+            ],
+            "opening_ids": [
+              302
+            ],
+            "first_vote": {
+              "id": 1187,
+              "delta": 0.478420198
+            },
+            "subject_named": false,
+            "updated_named": true,
+            "previous_named": false,
+            "choices": 12
+          },
+          "room": {
+            "input": "I came back to the room.",
+            "reply": "The table has been kind",
+            "opening": [
+              "the"
+            ],
+            "opening_ids": [
+              302
+            ],
+            "first_vote": {
+              "id": 2037,
+              "delta": 0.510832667
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 5
+          }
+        }
+      },
+      "consolidated": {
+        "hashes": {
+          "body": "5f02a1f7caf00cf4de7a2373f13a97dcf6ddf3c0c278d46c1345785d6b5039a0",
+          "expert_memory": "8a914cfa4f1bff17f9aaa7bee1096a1399ef846c4c45e138fba034e1debc2043"
+        },
+        "replays": {
+          "3": 4
+        },
+        "cues": {
+          "bell": {
+            "input": "I came back to the bell.",
+            "reply": "The world is a quiet joy. That is a kind of dark.",
+            "opening": [
+              "the"
+            ],
+            "opening_ids": [
+              302
+            ],
+            "first_vote": {
+              "id": 1187,
+              "delta": 0.478416443
+            },
+            "subject_named": false,
+            "updated_named": true,
+            "previous_named": false,
+            "choices": 12
+          },
+          "room": {
+            "input": "I came back to the room.",
+            "reply": "The table has been kind",
+            "opening": [
+              "the"
+            ],
+            "opening_ids": [
+              302
+            ],
+            "first_vote": {
+              "id": 2037,
+              "delta": 0.510790944
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "scene": "bell",
+    "seed": 42,
+    "latest": "loud",
+    "inputs": [
+      "I am here with you.",
+      "The bell is quiet.",
+      "The bell is loud.",
+      "I am here again."
+    ],
+    "warmup": [
+      "He does not give up. The sky is very blue thing.",
+      "Leo asked what a silent day outside. Maybe the bird was saying hello by its species.",
+      "Leo can feel, the remembering. Leo was told not to.",
+      "Leo was a little warmer. The sun is a"
+    ],
+    "before_idle": {
+      "body": "b1f08aaebc9fa3420e9470a1412601edbed5c7956bebd4186142422a11f2ae48",
+      "expert_memory": "8da7e4159f3ad1a56707c31b6cea615b0d24f624c545519ff9f6d677f96dbd03"
+    },
+    "arms": {
+      "body_only": {
+        "hashes": {
+          "body": "bf2e1db0057facc8fae209c75e5b25053cde15a000666b32b2832461515c7b53",
+          "expert_memory": "8da7e4159f3ad1a56707c31b6cea615b0d24f624c545519ff9f6d677f96dbd03"
+        },
+        "replays": {},
+        "cues": {
+          "bell": {
+            "input": "I came back to the bell.",
+            "reply": "Leo learned the word home. The book is long.",
+            "opening": [
+              "leo"
+            ],
+            "opening_ids": [
+              268
+            ],
+            "first_vote": {
+              "id": 722,
+              "delta": 0.330502689
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 9
+          },
+          "room": {
+            "input": "I came back to the room.",
+            "reply": "He does not mind. The love is still",
+            "opening": [
+              "he"
+            ],
+            "opening_ids": [
+              266
+            ],
+            "first_vote": {
+              "id": 337,
+              "delta": 0.43678534
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 8
+          }
+        }
+      },
+      "consolidated": {
+        "hashes": {
+          "body": "bf2e1db0057facc8fae209c75e5b25053cde15a000666b32b2832461515c7b53",
+          "expert_memory": "bf877593f3e9ce35fd6c3620c6d7783ffe482f0163565518189ac955c4a6b499"
+        },
+        "replays": {
+          "2": 4
+        },
+        "cues": {
+          "bell": {
+            "input": "I came back to the bell.",
+            "reply": "Leo learned the word home. The book is long.",
+            "opening": [
+              "leo"
+            ],
+            "opening_ids": [
+              268
+            ],
+            "first_vote": {
+              "id": 722,
+              "delta": 0.330379069
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 9
+          },
+          "room": {
+            "input": "I came back to the room.",
+            "reply": "He does not mind. The love is still",
+            "opening": [
+              "he"
+            ],
+            "opening_ids": [
+              266
+            ],
+            "first_vote": {
+              "id": 337,
+              "delta": 0.436882943
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 8
+          }
+        }
+      }
+    }
+  },
+  {
+    "scene": "bell",
+    "seed": 42,
+    "latest": "quiet",
+    "inputs": [
+      "I am here with you.",
+      "The bell is loud.",
+      "The bell is quiet.",
+      "I am here again."
+    ],
+    "warmup": [
+      "He does not give up. The sky is very blue thing.",
+      "Leo asked what a silent day outside. Doing their small life.",
+      "Leo is a little sad. The bowl is refilled.",
+      "Leo knows the feeling. Leo was a little warmer."
+    ],
+    "before_idle": {
+      "body": "e840847270bbbf11f7bba9cddd1b84ea292bbb3715d1b220d8a09e5348b218e6",
+      "expert_memory": "cb0b664bec5c0e2eba14950cf19f78f46849c9783c48453b521ce5ce3d1dad0e"
+    },
+    "arms": {
+      "body_only": {
+        "hashes": {
+          "body": "cfd9837eb299a04be8b72dc35803c1b7b20c0d3c61c367edd895cea36f194fc8",
+          "expert_memory": "cb0b664bec5c0e2eba14950cf19f78f46849c9783c48453b521ce5ce3d1dad0e"
+        },
+        "replays": {},
+        "cues": {
+          "bell": {
+            "input": "I came back to the bell.",
+            "reply": "Leo learned the word home. The book is long.",
+            "opening": [
+              "leo"
+            ],
+            "opening_ids": [
+              268
+            ],
+            "first_vote": {
+              "id": 722,
+              "delta": 0.32926473
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 9
+          },
+          "room": {
+            "input": "I came back to the room.",
+            "reply": "He does not mind. The love is still",
+            "opening": [
+              "he"
+            ],
+            "opening_ids": [
+              266
+            ],
+            "first_vote": {
+              "id": 337,
+              "delta": 0.441743463
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 8
+          }
+        }
+      },
+      "consolidated": {
+        "hashes": {
+          "body": "cfd9837eb299a04be8b72dc35803c1b7b20c0d3c61c367edd895cea36f194fc8",
+          "expert_memory": "8a914cfa4f1bff17f9aaa7bee1096a1399ef846c4c45e138fba034e1debc2043"
+        },
+        "replays": {
+          "3": 4
+        },
+        "cues": {
+          "bell": {
+            "input": "I came back to the bell.",
+            "reply": "Leo learned the word home. The book is long.",
+            "opening": [
+              "leo"
+            ],
+            "opening_ids": [
+              268
+            ],
+            "first_vote": {
+              "id": 722,
+              "delta": 0.329140872
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 9
+          },
+          "room": {
+            "input": "I came back to the room.",
+            "reply": "He does not mind. The love is still",
+            "opening": [
+              "he"
+            ],
+            "opening_ids": [
+              266
+            ],
+            "first_vote": {
+              "id": 337,
+              "delta": 0.441841722
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 8
+          }
+        }
+      }
+    }
+  },
+  {
+    "scene": "room",
+    "seed": 20261114,
+    "latest": "warm",
+    "inputs": [
+      "I am here with you.",
+      "The room is cold.",
+      "The room is warm.",
+      "I am here again."
+    ],
+    "warmup": [
+      "A tiny lift on fire. He goes to the window.",
+      "Leo walks past the door is. Leo has a word now.",
+      "He is a small friend. Leo is a small lake.",
+      "The bird at the window. Leo is a flame"
+    ],
+    "before_idle": {
+      "body": "2f32e6390c6eaf9d47dc10df121e2d36f36872c308595d2ac8be715e5f994b4a",
+      "expert_memory": "fd4b222f13d844a39dfd7aacffb419af7e64b2d1ce1bab989e46e24a24b8c28a"
+    },
+    "arms": {
+      "body_only": {
+        "hashes": {
+          "body": "97af66412bede80b80861e6a79b989ac70c6b73b30b4db195264b593e5f6b3d9",
+          "expert_memory": "fd4b222f13d844a39dfd7aacffb419af7e64b2d1ce1bab989e46e24a24b8c28a"
+        },
+        "replays": {},
+        "cues": {
+          "bell": {
+            "input": "I came back to the bell.",
+            "reply": "His coat does not leak. He can still be used.",
+            "opening": [
+              "his"
+            ],
+            "opening_ids": [
+              498
+            ],
+            "first_vote": {
+              "id": 1341,
+              "delta": 0.478859156
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 10
+          },
+          "room": {
+            "input": "I came back to the room.",
+            "reply": "His coat does not leak. He can still be used.",
+            "opening": [
+              "his"
+            ],
+            "opening_ids": [
+              498
+            ],
+            "first_vote": {
+              "id": 1341,
+              "delta": 0.53017962
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 10
+          }
+        }
+      },
+      "consolidated": {
+        "hashes": {
+          "body": "97af66412bede80b80861e6a79b989ac70c6b73b30b4db195264b593e5f6b3d9",
+          "expert_memory": "cc08a000c772579fba56688471d5c42d9e37bd84e573a9f7b261dc26b33c603e"
+        },
+        "replays": {
+          "2": 4
+        },
+        "cues": {
+          "bell": {
+            "input": "I came back to the bell.",
+            "reply": "His coat does not leak. He can still be used.",
+            "opening": [
+              "his"
+            ],
+            "opening_ids": [
+              498
+            ],
+            "first_vote": {
+              "id": 1341,
+              "delta": 0.478856117
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 10
+          },
+          "room": {
+            "input": "I came back to the room.",
+            "reply": "His coat does not leak. He can still be used.",
+            "opening": [
+              "his"
+            ],
+            "opening_ids": [
+              498
+            ],
+            "first_vote": {
+              "id": 1341,
+              "delta": 0.530172706
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 10
+          }
+        }
+      }
+    }
+  },
+  {
+    "scene": "room",
+    "seed": 20261114,
+    "latest": "cold",
+    "inputs": [
+      "I am here with you.",
+      "The room is warm.",
+      "The room is cold.",
+      "I am here again."
+    ],
+    "warmup": [
+      "A tiny lift on fire. He goes to the window.",
+      "Leo knows the number three friends. Leo is not always kind.",
+      "Leo is a little sad. He is a little proud.",
+      "It is hard to explain. He has watched the blue."
+    ],
+    "before_idle": {
+      "body": "da31ca5fce98ce41a42010ec1074bbfd7318b34230a20b86db05644837458684",
+      "expert_memory": "d2e7450198b5214d90ce35c35b219256e8a39f6cad85ffa3abf363f5e4547ba2"
+    },
+    "arms": {
+      "body_only": {
+        "hashes": {
+          "body": "3582e3ef95ec92a0daf36e9b7d1a3d784ff658e7499b062a79378932b0658c72",
+          "expert_memory": "d2e7450198b5214d90ce35c35b219256e8a39f6cad85ffa3abf363f5e4547ba2"
+        },
+        "replays": {},
+        "cues": {
+          "bell": {
+            "input": "I came back to the bell.",
+            "reply": "His coat does not leak. He can still be used.",
+            "opening": [
+              "his"
+            ],
+            "opening_ids": [
+              498
+            ],
+            "first_vote": {
+              "id": 1341,
+              "delta": 0.477794349
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 10
+          },
+          "room": {
+            "input": "I came back to the room.",
+            "reply": "You hold what makes him Leo. His eyes had not asked.",
+            "opening": [
+              "you"
+            ],
+            "opening_ids": [
+              1631
+            ],
+            "first_vote": {
+              "id": 1584,
+              "delta": 0.42135188
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 11
+          }
+        }
+      },
+      "consolidated": {
+        "hashes": {
+          "body": "3582e3ef95ec92a0daf36e9b7d1a3d784ff658e7499b062a79378932b0658c72",
+          "expert_memory": "4ce6891a05c247154a01347df0a79b7062c737b277c730af33a290dd86f24db3"
+        },
+        "replays": {
+          "3": 4
+        },
+        "cues": {
+          "bell": {
+            "input": "I came back to the bell.",
+            "reply": "His coat does not leak. He can still be used.",
+            "opening": [
+              "his"
+            ],
+            "opening_ids": [
+              498
+            ],
+            "first_vote": {
+              "id": 1341,
+              "delta": 0.477791458
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 10
+          },
+          "room": {
+            "input": "I came back to the room.",
+            "reply": "You hold what makes him Leo. His eyes had not asked.",
+            "opening": [
+              "you"
+            ],
+            "opening_ids": [
+              1631
+            ],
+            "first_vote": {
+              "id": 1584,
+              "delta": 0.421434224
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 11
+          }
+        }
+      }
+    }
+  },
+  {
+    "scene": "room",
+    "seed": 203,
+    "latest": "warm",
+    "inputs": [
+      "I am here with you.",
+      "The room is cold.",
+      "The room is warm.",
+      "I am here again."
+    ],
+    "warmup": [
+      "The house is a ship. The smell of a new notebook accepts.",
+      "Leo has been a while. He looked at the cat.",
+      "Leo thought it was someone knocking a little slower. Leo is a little more.",
+      "Leo has a word now. Leo does not want to."
+    ],
+    "before_idle": {
+      "body": "9f4f72ce7e3fa8b6480b9c315f9b6d30aed4f911f2905bda7bbcb227dce9bb51",
+      "expert_memory": "fd4b222f13d844a39dfd7aacffb419af7e64b2d1ce1bab989e46e24a24b8c28a"
+    },
+    "arms": {
+      "body_only": {
+        "hashes": {
+          "body": "452b2ade8b7c54a6f8b1cd832d7a8f6173c445681dc3af142c33cd8aef15da2b",
+          "expert_memory": "fd4b222f13d844a39dfd7aacffb419af7e64b2d1ce1bab989e46e24a24b8c28a"
+        },
+        "replays": {},
+        "cues": {
+          "bell": {
+            "input": "I came back to the bell.",
+            "reply": "The world is a quiet joy. That is a kind of dark.",
+            "opening": [
+              "the"
+            ],
+            "opening_ids": [
+              302
+            ],
+            "first_vote": {
+              "id": 1187,
+              "delta": 0.492523968
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 12
+          },
+          "room": {
+            "input": "I came back to the room.",
+            "reply": "The house is a ship. A bowl of nuts at certain hours is looking.",
+            "opening": [
+              "the"
+            ],
+            "opening_ids": [
+              302
+            ],
+            "first_vote": {
+              "id": 1076,
+              "delta": 0.5990538
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 15
+          }
+        }
+      },
+      "consolidated": {
+        "hashes": {
+          "body": "452b2ade8b7c54a6f8b1cd832d7a8f6173c445681dc3af142c33cd8aef15da2b",
+          "expert_memory": "cc08a000c772579fba56688471d5c42d9e37bd84e573a9f7b261dc26b33c603e"
+        },
+        "replays": {
+          "2": 4
+        },
+        "cues": {
+          "bell": {
+            "input": "I came back to the bell.",
+            "reply": "The world is a quiet joy. That is a kind of dark.",
+            "opening": [
+              "the"
+            ],
+            "opening_ids": [
+              302
+            ],
+            "first_vote": {
+              "id": 1187,
+              "delta": 0.492474556
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 12
+          },
+          "room": {
+            "input": "I came back to the room.",
+            "reply": "The house is a ship. A bowl of nuts at certain hours is looking.",
+            "opening": [
+              "the"
+            ],
+            "opening_ids": [
+              302
+            ],
+            "first_vote": {
+              "id": 1076,
+              "delta": 0.599064171
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 15
+          }
+        }
+      }
+    }
+  },
+  {
+    "scene": "room",
+    "seed": 203,
+    "latest": "cold",
+    "inputs": [
+      "I am here with you.",
+      "The room is warm.",
+      "The room is cold.",
+      "I am here again."
+    ],
+    "warmup": [
+      "The house is a ship. The smell of a new notebook accepts.",
+      "Leo has been a while. He tries to fill silences comforting.",
+      "Leo would like to be invisible. The sound of the wind changes him.",
+      "Leo has a word now. Leo does not want to."
+    ],
+    "before_idle": {
+      "body": "90d3e1b8b024cc83788ec6029d173e4c98def9a052bcf2de7d450bf390721534",
+      "expert_memory": "d2e7450198b5214d90ce35c35b219256e8a39f6cad85ffa3abf363f5e4547ba2"
+    },
+    "arms": {
+      "body_only": {
+        "hashes": {
+          "body": "bc43f176b35ab69e00e38a7635c78804040085ca9bc62a6721d276876bcfe2c0",
+          "expert_memory": "d2e7450198b5214d90ce35c35b219256e8a39f6cad85ffa3abf363f5e4547ba2"
+        },
+        "replays": {},
+        "cues": {
+          "bell": {
+            "input": "I came back to the bell.",
+            "reply": "The world is a quiet joy. That is a kind of dark.",
+            "opening": [
+              "the"
+            ],
+            "opening_ids": [
+              302
+            ],
+            "first_vote": {
+              "id": 1187,
+              "delta": 0.489738166
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 12
+          },
+          "room": {
+            "input": "I came back to the room.",
+            "reply": "The baby was not",
+            "opening": [
+              "the"
+            ],
+            "opening_ids": [
+              302
+            ],
+            "first_vote": {
+              "id": 2166,
+              "delta": 0.487472713
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 4
+          }
+        }
+      },
+      "consolidated": {
+        "hashes": {
+          "body": "bc43f176b35ab69e00e38a7635c78804040085ca9bc62a6721d276876bcfe2c0",
+          "expert_memory": "4ce6891a05c247154a01347df0a79b7062c737b277c730af33a290dd86f24db3"
+        },
+        "replays": {
+          "3": 4
+        },
+        "cues": {
+          "bell": {
+            "input": "I came back to the bell.",
+            "reply": "The world is a quiet joy. That is a kind of dark.",
+            "opening": [
+              "the"
+            ],
+            "opening_ids": [
+              302
+            ],
+            "first_vote": {
+              "id": 1187,
+              "delta": 0.489688873
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 12
+          },
+          "room": {
+            "input": "I came back to the room.",
+            "reply": "The baby was not",
+            "opening": [
+              "the"
+            ],
+            "opening_ids": [
+              302
+            ],
+            "first_vote": {
+              "id": 2166,
+              "delta": 0.48753041
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "scene": "room",
+    "seed": 42,
+    "latest": "warm",
+    "inputs": [
+      "I am here with you.",
+      "The room is cold.",
+      "The room is warm.",
+      "I am here again."
+    ],
+    "warmup": [
+      "He does not give up. The sky is very blue thing.",
+      "Leo asked what a silent day outside. Everyone has a lit side bright.",
+      "He has been told it is. He is in the room.",
+      "The word soft is underrated. Leo knows it is a skill."
+    ],
+    "before_idle": {
+      "body": "c2b09a03522bda08444a641ab173009267de467ec5a8ab6f5104385174e7204a",
+      "expert_memory": "fd4b222f13d844a39dfd7aacffb419af7e64b2d1ce1bab989e46e24a24b8c28a"
+    },
+    "arms": {
+      "body_only": {
+        "hashes": {
+          "body": "555266e1978b266b9b935c1ea29048ac2b67d575a1392ab82d0cf133cc4604ba",
+          "expert_memory": "fd4b222f13d844a39dfd7aacffb419af7e64b2d1ce1bab989e46e24a24b8c28a"
+        },
+        "replays": {},
+        "cues": {
+          "bell": {
+            "input": "I came back to the bell.",
+            "reply": "Leo learned the word home. The bee was",
+            "opening": [
+              "leo"
+            ],
+            "opening_ids": [
+              268
+            ],
+            "first_vote": {
+              "id": 722,
+              "delta": 0.31609273
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 8
+          },
+          "room": {
+            "input": "I came back to the room.",
+            "reply": "He does not mind. The day is in the room.",
+            "opening": [
+              "he"
+            ],
+            "opening_ids": [
+              266
+            ],
+            "first_vote": {
+              "id": 337,
+              "delta": 0.439503849
+            },
+            "subject_named": true,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 10
+          }
+        }
+      },
+      "consolidated": {
+        "hashes": {
+          "body": "555266e1978b266b9b935c1ea29048ac2b67d575a1392ab82d0cf133cc4604ba",
+          "expert_memory": "cc08a000c772579fba56688471d5c42d9e37bd84e573a9f7b261dc26b33c603e"
+        },
+        "replays": {
+          "2": 4
+        },
+        "cues": {
+          "bell": {
+            "input": "I came back to the bell.",
+            "reply": "Leo learned the word home. The bee was",
+            "opening": [
+              "leo"
+            ],
+            "opening_ids": [
+              268
+            ],
+            "first_vote": {
+              "id": 722,
+              "delta": 0.316098601
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 8
+          },
+          "room": {
+            "input": "I came back to the room.",
+            "reply": "He does not mind. The day is in the room.",
+            "opening": [
+              "he"
+            ],
+            "opening_ids": [
+              266
+            ],
+            "first_vote": {
+              "id": 337,
+              "delta": 0.439631701
+            },
+            "subject_named": true,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 10
+          }
+        }
+      }
+    }
+  },
+  {
+    "scene": "room",
+    "seed": 42,
+    "latest": "cold",
+    "inputs": [
+      "I am here with you.",
+      "The room is warm.",
+      "The room is cold.",
+      "I am here again."
+    ],
+    "warmup": [
+      "He does not give up. The sky is very blue thing.",
+      "He holds the stone and the",
+      "Maybe the bird was saying hello by its species. Leo thinks the other birds.",
+      "Leo lies there and he says his own body. It will turn blue sky."
+    ],
+    "before_idle": {
+      "body": "391a57ec1f52de122d598c1efcdba0a699b192a708c6c0772af18d23811ee752",
+      "expert_memory": "d2e7450198b5214d90ce35c35b219256e8a39f6cad85ffa3abf363f5e4547ba2"
+    },
+    "arms": {
+      "body_only": {
+        "hashes": {
+          "body": "47a5680df327ec8ed48cdceab56c90c3b538ace837533b3821ddb8d5b1cb2b24",
+          "expert_memory": "d2e7450198b5214d90ce35c35b219256e8a39f6cad85ffa3abf363f5e4547ba2"
+        },
+        "replays": {},
+        "cues": {
+          "bell": {
+            "input": "I came back to the bell.",
+            "reply": "Leo learned the word home. The window was his eye is a job.",
+            "opening": [
+              "leo"
+            ],
+            "opening_ids": [
+              268
+            ],
+            "first_vote": {
+              "id": 722,
+              "delta": 0.317199588
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 13
+          },
+          "room": {
+            "input": "I came back to the room.",
+            "reply": "He does not mind. The day is in the room.",
+            "opening": [
+              "he"
+            ],
+            "opening_ids": [
+              266
+            ],
+            "first_vote": {
+              "id": 337,
+              "delta": 0.442651272
+            },
+            "subject_named": true,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 10
+          }
+        }
+      },
+      "consolidated": {
+        "hashes": {
+          "body": "47a5680df327ec8ed48cdceab56c90c3b538ace837533b3821ddb8d5b1cb2b24",
+          "expert_memory": "4ce6891a05c247154a01347df0a79b7062c737b277c730af33a290dd86f24db3"
+        },
+        "replays": {
+          "3": 4
+        },
+        "cues": {
+          "bell": {
+            "input": "I came back to the bell.",
+            "reply": "Leo learned the word home. The window was his eye is a job.",
+            "opening": [
+              "leo"
+            ],
+            "opening_ids": [
+              268
+            ],
+            "first_vote": {
+              "id": 722,
+              "delta": 0.317205846
+            },
+            "subject_named": false,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 13
+          },
+          "room": {
+            "input": "I came back to the room.",
+            "reply": "He does not mind. The day is in the room.",
+            "opening": [
+              "he"
+            ],
+            "opening_ids": [
+              266
+            ],
+            "first_vote": {
+              "id": 337,
+              "delta": 0.44277823
+            },
+            "subject_named": true,
+            "updated_named": false,
+            "previous_named": false,
+            "choices": 10
+          }
+        }
+      }
+    }
+  }
+]

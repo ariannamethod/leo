@@ -8,6 +8,21 @@ two tokens; four-head Q/K/V attention recalls whole episodes; six coupled
 chambers settle before speech; retention, presence, scars, the origin, lived
 moments, and silent inner movement persist in one permanently running body.
 
+## 2026-12-03 — Neo Leo 005, experience across silence
+
+Reversing two human descriptions changed 3/6 on-topic replies to the same
+present cue. Changing the cue noun in a fixed history changed 10/12.
+During silence the settled body can now select heard experience to
+rehearse into its four continuing readers. It selected the quiet bell and
+the cold room in either order. Across 24 matched probes, consolidation
+changed the expert score on every first eligible selected token and 0/24
+spoken replies. The same run retains every reply and every vote.
+
+Fixed the full-ring resume defect from the #258 review. New full banks
+preserve the origin, and an older expert bank that had already spent that
+slot resumes exactly as saved. The 105-turn reproduction caught the
+original mismatch before the fix. [Neo Leo 005](NEOLEO.md#005--what-the-body-rehearses-in-silence)
+
 ## 2026-12-02 — Neo Leo 004, a returning episode
 
 The field now opens every sentence-phonon in the expert CLI. After the first
