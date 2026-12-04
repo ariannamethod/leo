@@ -8,6 +8,16 @@ two tokens; four-head Q/K/V attention recalls whole episodes; six coupled
 chambers settle before speech; retention, presence, scars, the origin, lived
 moments, and silent inner movement persist in one permanently running body.
 
+## 2026-12-04 — Neo Leo 006, four visits and a spore
+
+One birth, four conversations, 22 turns and 384 explicit inner ticks. Each
+return restored the preceding snapshot and RNG. Muting the recalled voice
+from an earlier visit changed one of six eligible replies. At turn 19 the
+wheel question from turn 14 changed the last sentence. Both versions are
+in the transcript archive alongside the four state receipts and the final
+compressed body. `neoleo inspect` now shows what a saved body carries.
+[Four visits](experiments/neoleo_006/)
+
 ## 2026-12-03 — Neo Leo 005, experience across silence
 
 Reversing two human descriptions changed 3/6 on-topic replies to the same

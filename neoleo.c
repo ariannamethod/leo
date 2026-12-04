@@ -585,16 +585,75 @@ static Leo *neo_birth(const char *corpus_path, NeoParliament *p) {
 }
 
 #ifndef NEO_NO_MAIN
+/* School words in current bodies are ASCII. Escape historical bytes as well. */
+static void neo_json_string(const char *s) {
+    putchar('"');
+    for (const unsigned char *p = (const unsigned char *)s; *p; p++) {
+        if (*p == '"' || *p == '\\') putchar('\\');
+        if (*p < 32 || *p > 126) printf("\\u%04x", (unsigned)*p);
+        else putchar(*p);
+    }
+    putchar('"');
+}
+
+static int neo_inspect(const char *snapshot, const char *corpus) {
+    NeoParliament p = {0};
+    Leo *leo = neo_birth(corpus, &p);
+    if (!leo) { fprintf(stderr, "neoleo: cannot grow the corpus field\n"); return 1; }
+    int ok = neo_load(leo, &p, snapshot);
+    if (ok) {
+        printf("{\"turns\":%llu,\"human_turns\":%llu,\"inner_ticks\":%llu,\"moments\":%u,",
+               (unsigned long long)leo->turns, (unsigned long long)p.memory.human_turns,
+               (unsigned long long)leo->inner_ticks, (unsigned)leo->n_moment);
+        fputs("\"episodes\":[", stdout);
+        for (unsigned j = 0; j < p.memory.episode_count; j++) {
+            unsigned slot = (p.memory.episode_cursor + NEO_EPISODES - p.memory.episode_count + j) % NEO_EPISODES;
+            printf("%s%llu", j ? "," : "", (unsigned long long)p.memory.episode[slot].id);
+        }
+        fputs("],\"reader_associations\":[", stdout);
+        for (unsigned i = 0; i < NEO_READERS; i++) {
+            const NeoExpert *reader = &p.memory.expert[i];
+            printf("%s\"%016llx\"", i ? "," : "", (unsigned long long)
+                   leo_hash64(reader->association, sizeof reader->association));
+        }
+        fputs("],\"pending\":", stdout);
+        neo_json_string(leo->school.pending);
+        fputs(",\"bindings\":{", stdout);
+        int printed = 0;
+        for (uint32_t i = 0; i < leo->school.n_word; i++) {
+            const LeoSchoolWord *word = &leo->school.word[i];
+            if (word->glyph < 0) continue;
+            if (printed++) putchar(',');
+            neo_json_string(word->word);
+            putchar(':');
+            neo_json_string(LEO_GLYPH_NAME[word->glyph]);
+        }
+        puts("}}");
+        ok = fflush(stdout) == 0 && !ferror(stdout);
+    } else {
+        fprintf(stderr, "neoleo: snapshot does not match this body or is damaged\n");
+    }
+    leo_model_free(&leo->model);
+    free(leo);
+    return ok ? 0 : 1;
+}
+
 static int neo_usage(const char *name) {
-    fprintf(stderr, "usage: %s [--corpus FILE] [--load SNAPSHOT] [--save NEW_SNAPSHOT]\n"
+    fprintf(stderr, "usage: %s inspect SNAPSHOT [--corpus FILE]\n"
+                    "       %s [--corpus FILE] [--load SNAPSHOT] [--save NEW_SNAPSHOT]\n"
                     "       [--seed UINT64] [--off] [--mask 0..15] [--trace NEW_JSONL]\n"
                     "       [--fixed] [--no-episodes] [--mute-episode ID] [--idle-before 0..4096]\n"
                     "       [--no-consolidation] [--field-opening | --assembly-002 | --legacy]\n"
-                    "One input line per turn; EOF saves the requested snapshot.\n", name);
+                    "One input line per turn; EOF saves the requested snapshot.\n", name, name);
     return 2;
 }
 
 int main(int argc, char **argv) {
+    if (argc > 1 && !strcmp(argv[1], "inspect")) {
+        if (argc == 3) return neo_inspect(argv[2], "leo.txt");
+        if (argc == 5 && !strcmp(argv[3], "--corpus")) return neo_inspect(argv[2], argv[4]);
+        return neo_usage(argv[0]);
+    }
     const char *corpus = "leo.txt", *input = NULL, *output = NULL, *trace = NULL;
     uint64_t seed = 0;
     unsigned idle_before = 0;

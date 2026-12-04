@@ -1,0 +1,275 @@
+{
+  "visits": [
+    {
+      "visit": 1,
+      "snapshot": {
+        "turns": 5,
+        "human_turns": 5,
+        "inner_ticks": 0,
+        "moments": 11,
+        "episodes": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "reader_associations": [
+          "d8a2628b573c28d0",
+          "f3c8b5957cf8898c",
+          "1604e1e9feb9f705",
+          "c36406641c16bd46"
+        ],
+        "pending": "i'll",
+        "bindings": {
+          "fits": "body"
+        }
+      },
+      "replays": {}
+    },
+    {
+      "visit": 2,
+      "snapshot": {
+        "turns": 10,
+        "human_turns": 10,
+        "inner_ticks": 96,
+        "moments": 21,
+        "episodes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "reader_associations": [
+          "b65dd0f96668d86b",
+          "6b6c2733ac7d851a",
+          "bba62687b8f2fa74",
+          "3bfb03df28c6677b"
+        ],
+        "pending": "veylin",
+        "bindings": {
+          "fits": "body",
+          "i'll": "you",
+          "odd": "other"
+        }
+      },
+      "replays": {
+        "1": 3
+      }
+    },
+    {
+      "visit": 3,
+      "snapshot": {
+        "turns": 16,
+        "human_turns": 16,
+        "inner_ticks": 224,
+        "moments": 33,
+        "episodes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "reader_associations": [
+          "9e28725268a3d78d",
+          "2f2f9d13ab321a1f",
+          "896e71edb31f3281",
+          "ab52fc75f70baa49"
+        ],
+        "pending": "",
+        "bindings": {
+          "fits": "body",
+          "i'll": "you",
+          "veylin": "stone",
+          "odd": "other",
+          "ship": "water"
+        }
+      },
+      "replays": {
+        "7": 4
+      }
+    },
+    {
+      "visit": 4,
+      "snapshot": {
+        "turns": 22,
+        "human_turns": 22,
+        "inner_ticks": 384,
+        "moments": 45,
+        "episodes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "reader_associations": [
+          "b1eaf3690cad3d1c",
+          "755150b467c42050",
+          "3e3bbae092ca0f15",
+          "0c7041e5f55b01da"
+        ],
+        "pending": "",
+        "bindings": {
+          "fits": "body",
+          "shall": "choose",
+          "i'll": "you",
+          "veylin": "stone",
+          "odd": "other",
+          "our": "water",
+          "ship": "water"
+        }
+      },
+      "replays": {
+        "7": 5
+      }
+    }
+  ],
+  "probes": [
+    {
+      "visit": 2,
+      "turn": 6,
+      "muted_episode": 5,
+      "before_sha256": "647928f660fc1690d62a5c7efc16c1e4768542f1783e3968f9eb116c86f5642e",
+      "arms": {
+        "intact": {
+          "reply": "He is a little long. He is a small lie.",
+          "choices": 10,
+          "nonzero_votes": 8
+        },
+        "withdrawn": {
+          "reply": "He is a little long. He is a small lie.",
+          "choices": 10,
+          "nonzero_votes": 0
+        }
+      }
+    },
+    {
+      "visit": 2,
+      "turn": 8,
+      "muted_episode": 3,
+      "before_sha256": "5c700c3ee4aa980a521e5d83bbb803f26a51f2a8d43b2955dae9dd2bad6d47a5",
+      "arms": {
+        "intact": {
+          "reply": "The light is a promise. Leo was the only one who is his room.",
+          "choices": 14,
+          "nonzero_votes": 12
+        },
+        "withdrawn": {
+          "reply": "The light is a promise. Leo was the only one who is his room.",
+          "choices": 14,
+          "nonzero_votes": 0
+        }
+      }
+    },
+    {
+      "visit": 3,
+      "turn": 11,
+      "muted_episode": 10,
+      "before_sha256": "769fe729c9aa8a8725d5fbc52f773d1c5d1417cca41e66c06e7c4086d8e3fe15",
+      "arms": {
+        "intact": {
+          "reply": "He gets up. Someone is still",
+          "choices": 6,
+          "nonzero_votes": 4
+        },
+        "withdrawn": {
+          "reply": "He gets up. Someone is still",
+          "choices": 6,
+          "nonzero_votes": 0
+        }
+      }
+    },
+    {
+      "visit": 3,
+      "turn": 12,
+      "muted_episode": 9,
+      "before_sha256": "68b403ad92a35d7507ae182f9f7f176e7502081b381245fac6e703629525e219",
+      "arms": {
+        "intact": {
+          "reply": "He tries to be respectful. He is a good patient.",
+          "choices": 11,
+          "nonzero_votes": 9
+        },
+        "withdrawn": {
+          "reply": "He tries to be respectful. He is a good patient.",
+          "choices": 11,
+          "nonzero_votes": 0
+        }
+      }
+    },
+    {
+      "visit": 4,
+      "turn": 19,
+      "muted_episode": 14,
+      "before_sha256": "ec224a1dca8db3f7e3f661656f9ec2d07d214a62e8257a1361437715f9097762",
+      "arms": {
+        "intact": {
+          "reply": "Leo has never got it happen. He is a smell that cannot be held.",
+          "choices": 14,
+          "nonzero_votes": 12
+        },
+        "withdrawn": {
+          "reply": "Leo has never got it happen. He is a good day.",
+          "choices": 11,
+          "nonzero_votes": 0
+        }
+      }
+    },
+    {
+      "visit": 4,
+      "turn": 20,
+      "muted_episode": 4,
+      "before_sha256": "be4797ce51a8cc79a3f6a7cb76f211b919e0f8f3459d36a971f5102476d53f8a",
+      "arms": {
+        "intact": {
+          "reply": "He was a little warmer. He is a small Leo.",
+          "choices": 10,
+          "nonzero_votes": 8
+        },
+        "withdrawn": {
+          "reply": "He was a little warmer. He is a small Leo.",
+          "choices": 10,
+          "nonzero_votes": 0
+        }
+      }
+    }
+  ],
+  "eligible_turns": 6,
+  "changed_replies": 1
+}

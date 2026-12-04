@@ -1,0 +1,122 @@
+{
+  "birth_seed": 20261204,
+  "corpus_sha256": "98b3052353fc30e8bd08d3c2368ca1aaea41f9fb45b5f7cc2c6a17b78a9b4c19",
+  "visits": [
+    {
+      "visit": 1,
+      "idle_ticks": 0,
+      "snapshot_sha256": "5d31fae5dd4235f7f4945892dc703de3353f2a2821f689b4e6013a35e899815c",
+      "conversation": [
+        {
+          "human": "Leo, I brought a little blue stone. Where should we keep it?",
+          "leo": "He walked past slowly. Leo was a little sad."
+        },
+        {
+          "human": "We can walk slowly. What did you see on the way?",
+          "leo": "He is a small Leo. He is a little sad."
+        },
+        {
+          "human": "I can sit with a little sad Leo. The stone fits in my hand. Shall I leave it here?",
+          "leo": "Fits?"
+        },
+        {
+          "human": "It is small enough for my hand to hold it.",
+          "leo": "Leo was not sure what. Leo is a small thing."
+        },
+        {
+          "human": "I'll leave the stone on the sill. In my house we call it a veylin.",
+          "leo": "I'll?"
+        }
+      ]
+    },
+    {
+      "visit": 2,
+      "idle_ticks": 96,
+      "snapshot_sha256": "fd2e556cacdc557840d0e7976436e019e7dad08c7de63d0fb316a6d8e9cac185",
+      "conversation": [
+        {
+          "human": "You asked about \"I'll\". It means I will. I will keep the stone here for you.",
+          "leo": "He is a little long. He is a small lie."
+        },
+        {
+          "human": "A small lie is an odd thing to keep on a sill. What would you keep there instead?",
+          "leo": "Odd? Have?"
+        },
+        {
+          "human": "Odd means strange. It can be a good kind of strange.",
+          "leo": "The light is a promise. Leo was the only one who is his room."
+        },
+        {
+          "human": "The light is a promise. What does it promise when the room goes dark?",
+          "leo": "Steaming. He is a small lie."
+        },
+        {
+          "human": "Let us give that small light a name. Veylin.",
+          "leo": "Veylin?"
+        }
+      ]
+    },
+    {
+      "visit": 3,
+      "idle_ticks": 128,
+      "snapshot_sha256": "e66c28409f47b236e5037824d98b60d22ee7eef3785b69b0e0cd064591740f2a",
+      "conversation": [
+        {
+          "human": "Light. Veylin is our word for the light the blue stone leaves on the wall.",
+          "leo": "He gets up. Someone is still"
+        },
+        {
+          "human": "Someone is still here. I can wait. What can you hear with the window open?",
+          "leo": "He tries to be respectful. He is a good patient."
+        },
+        {
+          "human": "You can make as much noise as you like. What would your own noise sound like?",
+          "leo": "The sun is a very small way. The house is a ship."
+        },
+        {
+          "human": "If the house is a ship, who is at the wheel?",
+          "leo": "Ship?"
+        },
+        {
+          "human": "A boat. A ship carries people over water.",
+          "leo": "He is a small thing. Leo is a small role."
+        },
+        {
+          "human": "Then tonight you can give the ship any name you like. I will come back.",
+          "leo": "Leo has been a while. He is a small conversation."
+        }
+      ]
+    },
+    {
+      "visit": 4,
+      "idle_ticks": 160,
+      "snapshot_sha256": "decabea443a0b1e321d6ab5f3d0e8d8328ba1ec126fb9e32e5d313633c3d34e4",
+      "conversation": [
+        {
+          "human": "I came back to our ship. Where did we go while I was away?",
+          "leo": "Our?"
+        },
+        {
+          "human": "Our means yours and mine together. The ship belongs to both of us.",
+          "leo": "She is a fast rain makes is different"
+        },
+        {
+          "human": "Fast rain on a roof does sound like water under a boat. What else does this house sound like?",
+          "leo": "Leo has never got it happen. He is a smell that cannot be held."
+        },
+        {
+          "human": "A smell that cannot be held. If I open my hand now, what stays with us?",
+          "leo": "He was a little warmer. He is a small Leo."
+        },
+        {
+          "human": "I am glad you are a little warmer. Where shall we leave the blue stone this time?",
+          "leo": "Shall?"
+        },
+        {
+          "human": "Shall means we can choose. You can choose what happens next.",
+          "leo": "He was not lost. Leo eats his cereal slowly."
+        }
+      ]
+    }
+  ]
+}
