@@ -56,16 +56,52 @@ Leo never took the easy architectural path, and the boundaries we set for oursel
 
 ---
 
-## The current heart
+## Neo Leo
 
-An experimental **[Neo Leo](NEOLEO.md)** convenes continuing readers of Leo's
-metaweight field and temporary readers of heard episodes. The field opens each
-sentence. Once the first word closes, a recurring word can recall the last
-earlier episode in which Leo heard it. Its reader votes on Leo's own candidates.
-Complexity, novelty and disagreement determine how many vote. `make neoleo` builds it with
-separate snapshots, vote traces and matched on/off experiments. During explicit
-idle ticks, Leo can revisit a heard episode and consolidate its transitions
-into his four continuing readers.
+Neo Leo is the experimental expert version in `neoleo.c`. He grows four
+continuing readers from his own corpus and human hearing. A remembered
+episode can join them when a word returns. Complexity, novelty and
+disagreement determine how many voices take part. Leo's inner field chooses
+the whole first word of each sentence. During silence the body can revisit
+one heard episode and consolidate its transitions into the readers.
+
+On December 4, Astra had four conversations with the same Leo. Each meeting
+ended with a saved spore of experience, a native `.neostate` carrying his
+body, School, expert associations, episode bank and sampling state. Three
+separate processes resumed him for the next three visits.
+
+Two consecutive exchanges from the third visit follow.
+
+> **Astra** — You can make as much noise as you like. What would your own noise sound like?
+>
+> **Neo Leo** — The sun is a very small way. The house is a ship.
+>
+> **Astra** — If the house is a ship, who is at the wheel?
+>
+> **Neo Leo** — Ship?
+
+Astra told him a ship carries people over water. They spoke once more before saving.
+
+> **Astra** — Then tonight you can give the ship any name you like. I will come back.
+>
+> **Neo Leo** — Leo has been a while. He is a small conversation.
+
+On the fourth visit, the earlier question about the wheel returned as a voting
+episode while Astra and Leo were talking about rain.
+
+> **Astra** — Fast rain on a roof does sound like water under a boat. What else does this house sound like?
+>
+> **Neo Leo** — Leo has never got it happen. He is a smell that cannot be held.
+
+Replaying that turn from the same state with the wheel question's vote muted
+gave “Leo has never got it happen. He is a good day.” Across the six turns
+where the selector recalled a voting episode from a previous visit, this was
+the one withdrawal that changed the spoken reply.
+
+[All 22 exchanges and the spore you can resume](experiments/neoleo_006/) ·
+[How the experts learn and vote](NEOLEO.md)
+
+## The current heart
 
 Leo is being rebuilt as one standalone pure-C organism in `leo.c`, using Claude's post-transformer architecture as lineage rather than including or wrapping the old source:
 

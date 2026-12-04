@@ -316,3 +316,44 @@ School has its own test across this boundary. On a small corpus, “Velun.”
 elicits “Velun?” before saving. The question stays open through restoration
 and 128 inner ticks. Hearing “Light.” then binds the new word to the light glyph.
 [Full replies and votes](experiments/neoleo_005/)
+
+## 006 — four visits with the same Leo
+
+Astra spoke with one Neo Leo over 22 turns. Follow-ups came from the preceding
+reply. At turns 5, 10, 16 and 22 the session closed and saved its state. Only
+birth supplied an explicit seed. Before the three returns, Leo spent 96, 128
+and 160 inner ticks respectively. His first heard line about the stone
+replayed three times before visit two. Episode 7, Astra's question about a
+small lie on the sill, replayed four times before visit three and five before
+visit four.
+
+School held its question about `veylin` through the second restart. Astra's
+definition mentioned both light and the stone casting it on the wall. The
+binding in the third and fourth snapshots is `veylin → stone`. In this answer
+`light` occurs twice and `stone` and `wall` both count toward the stone glyph.
+School resolves tied counts in glyph table order. The separate exchange
+“Ship?” followed by “A boat. A ship carries people over water.” left
+`ship → water` in the same snapshots.
+
+The withdrawal test included every spoken turn on which the prior-episode
+selector matched an earlier visit and that specific episode contributed a
+nonzero vote. Six qualified. Each probe restored the precise pre-turn body
+and RNG. The intact reply and its entire choice trace matched the live visit
+apart from the per-process choice number. Withdrawing the selected episode
+changed one reply. At turn 19 the wheel question from turn 14 contributed
+at 12 internal choices. With it, the second sentence was “He is a smell that
+cannot be held.” With it muted, the second sentence was “He is a good day.”
+These controls ran on separate copies after the visits.
+
+`./neoleo inspect SNAPSHOT [--corpus FILE]` reads a native snapshot through
+the ordinary checked loader. The JSON gives the body and hearing clocks,
+moment count, retained episode IDs in chronological order, fingerprints of
+the four readers' association matrices, the open School question and its
+learned bindings. A fingerprint identifies a matrix on the snapshot's native
+numeric layout. The visit record uses SHA-256 for whole-file identity.
+
+Rebuild the four checkpoints with
+`python3 experiments/neoleo_visits.py /tmp/neo-visits-new` after
+`make neoleo`. The fourth checkpoint is also available as a compressed
+`.neostate` for a new conversation on a compatible host.
+[Read the visits or resume this Leo](experiments/neoleo_006/)

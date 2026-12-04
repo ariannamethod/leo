@@ -1,4 +1,5 @@
 """Exercise native idle ticks through the standalone CLI and persisted state."""
+import json
 from pathlib import Path
 from struct import Struct
 import subprocess
@@ -44,4 +45,22 @@ with TemporaryDirectory() as tmp:
     assert direct == run(["--load", resumed], prompt).stdout
     assert run(["--load", start], prompt).stdout == run(["--load", start, "--idle-before", "0"], prompt).stdout
     assert run(["--idle-before", "4097"], check=False).returncode == 2
+    def inspect_cli(path, *args, check=True):
+        return subprocess.run(["./neoleo", "inspect", path, *args], input="One more turn.\n",
+                              capture_output=True, text=True, check=check)
+
+    stored = resumed.read_bytes()
+    report = json.loads(inspect_cli(resumed, "--corpus", corpus).stdout)
+    assert resumed.read_bytes() == stored
+    assert report["turns"] == report["human_turns"] == 2 and report["inner_ticks"] == 128
+    assert report["episodes"] == [1, 2] and len(report["reader_associations"]) == 4
+    ring = root/"ring"
+    run(["--seed", "42", "--save", ring], "The room is warm.\n" * 34)
+    assert json.loads(inspect_cli(ring, "--corpus", corpus).stdout)["episodes"] == list(range(3, 35))
+    damaged = root/"damaged"
+    damaged.write_bytes(stored[:-1])
+    rejected = inspect_cli(damaged, "--corpus", corpus, check=False)
+    assert rejected.returncode and not rejected.stdout
+    assert inspect_cli(resumed, "--save", root/"unwritten", check=False).returncode == 2
+    assert not (root/"unwritten").exists()
 print("Neo Leo idle: clock, body, consolidation, split sleep, RNG and resumed reply pass.")
