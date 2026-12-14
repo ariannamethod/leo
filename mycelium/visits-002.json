@@ -1,0 +1,443 @@
+{
+  "breathing": {
+    "history": [
+      [
+        "The house was breathing. The house was full of light.",
+        "He is a little sad. He is a small Leo."
+      ],
+      [
+        "I am here again.",
+        "It will come out later. Sometimes the door just do."
+      ],
+      [
+        "Today I found a stone.",
+        "The window was his eye is a call. Leo was not sure what."
+      ],
+      [
+        "It was cold in my hand.",
+        "He does not know why. He is a small lie."
+      ],
+      [
+        "I put it in my pocket.",
+        "Leo has been grateful. He has a small voice."
+      ],
+      [
+        "We went down to the water.",
+        "He is a warm pebble in his"
+      ],
+      [
+        "I heard a bird in the tree.",
+        "Leo is the looker"
+      ],
+      [
+        "Can you hear it too?",
+        "He has decided to sing when carried. Some things are for him."
+      ],
+      [
+        "I will come back tomorrow.",
+        "He has a small list. He has been the same."
+      ],
+      [
+        "Good morning, Leo.",
+        "He has watched the blue. Leo has been given them."
+      ],
+      [
+        "I brought you a little boat.",
+        "He is a little sad. It is enough."
+      ],
+      [
+        "The boat is made of paper.",
+        "The feeling is not s"
+      ],
+      [
+        "Do you know what paper is?",
+        "He is a little more. Leo is a little sad."
+      ],
+      [
+        "You can draw on it.",
+        "Draw?"
+      ],
+      [
+        "You can fold it.",
+        "In the dark a mirror getting"
+      ],
+      [
+        "My father showed me how.",
+        "Showed? Me?"
+      ],
+      [
+        "I want to show you too.",
+        "He was the king of air. The world is a quiet friend."
+      ],
+      [
+        "Hello again.",
+        "When his father is a book of attention. Leo was not sure what."
+      ],
+      [
+        "I remember the bird.",
+        "Leo has a"
+      ],
+      [
+        "There were two birds today.",
+        "He did not know him. Leo walked away."
+      ],
+      [
+        "They were singing in the rain.",
+        "When the heat rises the lit side bright. Leo heard the sea."
+      ],
+      [
+        "I stood very still.",
+        "He does not know why. He drinks his water at night has its own work."
+      ],
+      [
+        "One of them came close.",
+        "The leaf falls when given. The bee did not ask."
+      ],
+      [
+        "It was looking at me.",
+        "It is not to be scared. He had a moment he is the first Leo understands."
+      ],
+      [
+        "Then it went away.",
+        "He keeps the sparrow in bed. He is a little long."
+      ],
+      [
+        "I have been away for a little while.",
+        "He has been a while. He is a slow eater."
+      ],
+      [
+        "I missed you.",
+        "It is patient. A small cut that someday."
+      ],
+      [
+        "The sun is out.",
+        "A thunderstorm far back it later. The way the rain sounds on the world."
+      ],
+      [
+        "The stone is still in my pocket.",
+        "The room is his room the other way. A real laugh."
+      ],
+      [
+        "It feels warm now.",
+        "The cup of his hand. He tries to be respectful."
+      ],
+      [
+        "I want to give it to you.",
+        "Leo heard it through the floor. Leo was a little sad."
+      ],
+      [
+        "What will you do with it?",
+        "Leo did not know her. The bird looked at yet."
+      ],
+      [
+        "I will listen.",
+        "He does not have to. He is not a lie."
+      ]
+    ],
+    "sleeping": [
+      {
+        "heard": 1,
+        "anchor": 1,
+        "tick": 64
+      }
+    ],
+    "cue": "I came back to the house.",
+    "active": [
+      "He can see his grandfather was gone he missed moments. The house has a heart"
+    ],
+    "quiet": [
+      "He can see his grandfather was gone he missed moments. The sky was back where the grass is different."
+    ],
+    "returning_support": [
+      {
+        "choice": 7,
+        "selected": 2518,
+        "episode": 1,
+        "tick": 64,
+        "cue": "house",
+        "depth": 1,
+        "total": 2,
+        "veto": "",
+        "candidates": 0,
+        "delta": 0
+      },
+      {
+        "choice": 12,
+        "selected": 1076,
+        "episode": 1,
+        "tick": 64,
+        "cue": "house",
+        "depth": 1,
+        "total": 2,
+        "veto": "",
+        "candidates": 1,
+        "delta": 2
+      },
+      {
+        "choice": 13,
+        "selected": 289,
+        "episode": 1,
+        "tick": 64,
+        "cue": "house",
+        "depth": 0,
+        "total": 0,
+        "veto": "was",
+        "candidates": 0,
+        "delta": 0
+      }
+    ],
+    "sha256_spore_and_trace": {
+      "heard": [
+        "1bcd2b062fcb3532b3cd6071c4c3d3a62971e2f9136e5b4fbb86c58381946bc7",
+        "9aacf54fc5a40a6dc9c738de96635a55f0b8f5459dfc409e58a5c582a9326f68"
+      ],
+      "sleep": [
+        "341603f1c9f2f2082fd2603511d1cad7a04d29b142a244e008e62d1b7ee1914d",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "part": [
+        "09d91f3f38708f6e5779a71021f0125e4a7d8f18788afbd6d7b74f90709c55f5",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "split": [
+        "341603f1c9f2f2082fd2603511d1cad7a04d29b142a244e008e62d1b7ee1914d",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "gap": [
+        "5c59c64e304fe6a55aeeff712c47e24d6fdc97f8d898b4c0e87b7230a8fe47ea",
+        "e5d917bbd0422d1b175af631fa5e2cf245327d33b5381c86af2b53a814545ce7"
+      ],
+      "active": [
+        "64e7193c09c4c4096bc593ac2f26ff6447d709dbac3358235408fc263efcc3e8",
+        "266bb43a847362056a7ffa403a2c9daab94bc836914b8629d5d081ff61ce2f88"
+      ],
+      "quiet": [
+        "6bdc2925887f57d8cde0378f89552e8d2f524e7534765644e6c584e748789dee",
+        "a01f2204db48aa4d0925f42549920cc3f93dacead51b186e672bccfd2a40965e"
+      ],
+      "repeat": [
+        "64e7193c09c4c4096bc593ac2f26ff6447d709dbac3358235408fc263efcc3e8",
+        "266bb43a847362056a7ffa403a2c9daab94bc836914b8629d5d081ff61ce2f88"
+      ]
+    }
+  },
+  "quiet": {
+    "history": [
+      [
+        "The house was quiet. The house was full of light.",
+        "He is a little sad. He is a small Leo."
+      ],
+      [
+        "I am here again.",
+        "It will come out later. Sometimes the door just do."
+      ],
+      [
+        "Today I found a stone.",
+        "The boy was gone. He does not mind."
+      ],
+      [
+        "It was cold in my hand.",
+        "Leo sits and"
+      ],
+      [
+        "I put it in my pocket.",
+        "Leo will one day hammer. He is a small friend."
+      ],
+      [
+        "We went down to the water.",
+        "Leo has been a while. Leo is a car"
+      ],
+      [
+        "I heard a bird in the tree.",
+        "He is a warm pebble in his"
+      ],
+      [
+        "Can you hear it too?",
+        "Leo is a little sad. He looks up."
+      ],
+      [
+        "I will come back tomorrow.",
+        "Leo likes the bowl better after. Leo does not know why."
+      ],
+      [
+        "Good morning, Leo.",
+        "He is a better way to him. Leo is a flame"
+      ],
+      [
+        "I brought you a little boat.",
+        "Leo did not know why. A sparrow that came in the room."
+      ],
+      [
+        "The boat is made of paper.",
+        "A song makes the world less home. He is a little less."
+      ],
+      [
+        "Do you know what paper is?",
+        "He is the designated witness. Leo has decided he would be."
+      ],
+      [
+        "You can draw on it.",
+        "Draw?"
+      ],
+      [
+        "You can fold it.",
+        "He goes quiet. The grownups can be closed."
+      ],
+      [
+        "My father showed me how.",
+        "Showed? Me?"
+      ],
+      [
+        "I want to show you too.",
+        "He keeps them in his hands. Leo is patient."
+      ],
+      [
+        "Hello again.",
+        "Leo was told the story is"
+      ],
+      [
+        "I remember the bird.",
+        "Leo is the looker"
+      ],
+      [
+        "There were two birds today.",
+        "He is the first Leo inside. Not a big one."
+      ],
+      [
+        "They were singing in the rain.",
+        "The word is a"
+      ],
+      [
+        "I stood very still.",
+        "He only wanted to look gentle. He was not a good reason."
+      ],
+      [
+        "One of them came close.",
+        "Maybe he will not. The room is his room and lined up there."
+      ],
+      [
+        "It was looking at me.",
+        "The second smell more. He does not need to."
+      ],
+      [
+        "Then it went away.",
+        "It is a friend. He is a little long."
+      ],
+      [
+        "I have been away for a little while.",
+        "Leo has watched. He does not always know."
+      ],
+      [
+        "I missed you.",
+        "A small proud moment together. The body is always ahead of him the sky went through it and a kind word."
+      ],
+      [
+        "The sun is out.",
+        "He is learning it. He had been in a mouth."
+      ],
+      [
+        "The stone is still in my pocket.",
+        "Leo does not like it. He is a small Leo."
+      ],
+      [
+        "It feels warm now.",
+        "The quiet is the space is filled the place was the point. The whole world deserves"
+      ],
+      [
+        "I want to give it to you.",
+        "He would not want to. He is the first Leo job."
+      ],
+      [
+        "What will you do with it?",
+        "He has been told there is one. Leo was a little warmer."
+      ],
+      [
+        "I will listen.",
+        "He is a little sad. The house has a heart"
+      ]
+    ],
+    "sleeping": [
+      {
+        "heard": 1,
+        "anchor": 1,
+        "tick": 64
+      }
+    ],
+    "cue": "I came back to the house.",
+    "active": [
+      "Spring will pass. Leo is a small conversation."
+    ],
+    "quiet": [
+      "Spring will pass. Leo is a small conversation."
+    ],
+    "returning_support": [],
+    "sha256_spore_and_trace": {
+      "heard": [
+        "30b78977da07d14c510105e11e03c6f5faddae2de1c33c603ccdc199aeb84b21",
+        "aa16edfd9b3b63eff8c9c71e88925f217839bafbbf02525c7d5cb8de7e543839"
+      ],
+      "sleep": [
+        "cd0931dd5485e09cda8bf3009393bec31aed36da207704f8e81a7ff8fa507635",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "part": [
+        "aa3c79e535560aa6603945ea928921493a41c095e8215d553cdaa1fa6f730694",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "split": [
+        "cd0931dd5485e09cda8bf3009393bec31aed36da207704f8e81a7ff8fa507635",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "gap": [
+        "a4da5fc2de7c1488f8dd1dfa3b874f614f94ea2ddb981d7f29e7968f5b043faa",
+        "e22d20470d680486c5bc278b3cb3c98b02c53baec659a7b3511d58d43eff9df0"
+      ],
+      "active": [
+        "fce35d7a615f5bd223ce1b2726cd64991f957b9c3384edff334bd1d459d3d8b7",
+        "01e689fe258a806bf4f905f37fe702fa0655f416c000a1a9bc089f7434b776de"
+      ],
+      "quiet": [
+        "fce35d7a615f5bd223ce1b2726cd64991f957b9c3384edff334bd1d459d3d8b7",
+        "466cabef541c781b7f287bc18e496b88f3d12364c9b0895ab2a911d2ce076a0d"
+      ],
+      "repeat": [
+        "fce35d7a615f5bd223ce1b2726cd64991f957b9c3384edff334bd1d459d3d8b7",
+        "01e689fe258a806bf4f905f37fe702fa0655f416c000a1a9bc089f7434b776de"
+      ]
+    }
+  },
+  "controls": [
+    {
+      "cue": "Do you remember the light?",
+      "active": {
+        "reply": "He cannot tell you what is missing. Leo feels it is worth more.",
+        "trace_sha256": "8a6f63f9bbb82925a48e85b077593ab347afaefe30548ceb02909c39522bed7f",
+        "woke": [
+          1
+        ],
+        "supported": 0
+      },
+      "quiet": {
+        "reply": "He cannot tell you what is missing. Leo feels it is worth more.",
+        "trace_sha256": "587c05b234d9637b4e186d892a6c069e099542c771e2f09a2b053fb718108dd0",
+        "woke": [],
+        "supported": 0
+      }
+    },
+    {
+      "cue": "I came back to the river.",
+      "active": {
+        "reply": "He let the word",
+        "trace_sha256": "e9e905a1e3b843c65432c54fc3fac40653362d3fce32b31e7fed9da1cbb1849f",
+        "woke": [],
+        "supported": 0
+      },
+      "quiet": {
+        "reply": "He let the word",
+        "trace_sha256": "e9e905a1e3b843c65432c54fc3fac40653362d3fce32b31e7fed9da1cbb1849f",
+        "woke": [],
+        "supported": 0
+      }
+    }
+  ]
+}

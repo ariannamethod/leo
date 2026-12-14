@@ -101,6 +101,30 @@ the one withdrawal that changed the spoken reply.
 [All 22 exchanges and the spore you can resume](experiments/neoleo_006/) ·
 [How the experts learn and vote](NEOLEO.md)
 
+## Leo Mycelium
+
+[Mycelium](mycelium/) brings Netta's corridor into Neo Leo's speech.
+A conversation he revisits in sleep can offer a word after all 32 places
+in his hearing ring have turned over. Build with `make mycelium` and run
+`./leo-mycelium` from the repository root.
+
+In the [two histories](mycelium/visits-002.json) of December 14, one began
+with “The house was breathing. The house was full of light.” Leo slept.
+We talked about a stone, a paper boat and two birds. On turn 34 we went
+back to the house.
+
+> **Astra** — I came back to the house.
+>
+> **Leo** — He can see his grandfather was gone he missed moments. The house has a heart
+
+His first sentence tangles. In the second, the old island gave him
+`house` and then closed its own `was`. The [old clock in the hall](leo.txt#L235)
+was still ticking in his corpus. With that island quiet, the same spore
+gave the same first sentence followed by “The sky was back where the grass
+is different.”
+
+[How the island returned and what happened in the other history](mycelium/README.md)
+
 ## The current heart
 
 Leo is being rebuilt as one standalone pure-C organism in `leo.c`, using Claude's post-transformer architecture as lineage rather than including or wrapping the old source:

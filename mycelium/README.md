@@ -1,4 +1,4 @@
-# Leo Mycelium · 001
+# Leo Mycelium · 002
 
 [Plan](PLAN.md) · [Neo Leo](../NEOLEO.md) · [Netta's corridor](https://github.com/ariannamethod/netta/blob/main/MOUTH_PROTOCOL_A3.md)
 
@@ -17,12 +17,88 @@ make test-mycelium
 ```
 
 Use a fresh filename for each trace and saved state. The executable
-uses native Neo Leo spores. The field, four experts, byte-pair alphabet,
+reads native Neo Leo spores (v1 and v2) and its own v3 spores.
+The field, four experts, byte-pair alphabet,
 older episode seats, RNG and School live in their usual places.
 Only the experimental build enables the island contribution. The
 runtime uses C11, libm and pthreads. Python runs the matched visit test.
 
-## How a remembered line reaches a word
+## 002 · The house after 32 other turns
+
+The island code lives here. The executable still grows from
+[Neo Leo](../neoleo.c), [Leo](../leo.c) and [his corpus](../leo.txt)
+through the root [Makefile](../Makefile). Netta lives here as a rule of
+speech. There is no second executable to run.
+
+During a replay every 32 inner ticks, [sleep](sleep.h) keeps the selected
+human episode. It can also keep one companion from the ring, chosen by
+the rarest shared word in the corpus. Eligible words have at least three
+letters and pass Leo's existing School stop list. A tie goes to the newer
+episode. A pair shares a replay ID and clock. Each keeps its own bytes
+through Leo's BPE IDs. Rehearsing an episode refreshes its slot. The
+[bank](bank.h) holds 64 heard tapes and retires the least recently
+rehearsed first. Leo's own speech stays in his body, outside this bank.
+
+After an episode leaves the ring, the rarest shared word between the new
+hearing and the sleeping tapes can wake one old island for the turn.
+Its local vocabulary uses the first byte offset of each lowercase word.
+The reader rebuilds these IDs from the saved tape, drops any truncated
+left edge and stops transitions at sentence boundaries. The same K=1
+corridor below runs over whole words. An admitted BPE candidate earns
+twice the local continuation frequency only when its bytes close that
+word, including any fragments Leo already spoke. The first word of every
+phonon stays with the field. This experimental returning vote has its own
+scale, independent of the gate-weighted votes of the ring.
+
+- `./leo-mycelium inspect visit.neostate` lists the hearing ring and
+  `sleeping` records with the heard episode, replay anchor and last tick.
+- A nonempty bank travels in the hashed native v3 spore. Resume v3 with
+  `leo-mycelium`. Empty banks keep v2. The ordinary `neoleo` reads v1/v2.
+- `--no-islands` freezes any existing bank and silences both island paths.
+  `--mute-island ID` withdraws that island without electing a replacement.
+  The trace separates `returning` from the younger `islands`. An empty
+  `veto` means open. A zero candidate count means the returning island
+  supported none of the choices available to Leo.
+
+### Two histories · 14 December 2026
+
+[Full exchanges, trace excerpts and SHA-256 hashes](visits-002.json) ·
+[Runner](rollover.py) · GCC 14.2.0, Linux, default Makefile flags
+
+```sh
+python3 mycelium/rollover.py /tmp/leo-002-new > visits.json
+```
+
+Give the runner a new directory for raw spores, stdout, stderr and traces.
+Both histories begin at seed 20261214. The first line changes by one word.
+“The house was breathing” or “The house was quiet” is followed by “The house
+was full of light.” Both sleep 64 ticks. Splitting sleep into 37 and 27
+ticks gives the same bytes as sleeping straight through. Each Leo then
+hears the same 32 lines. His ring holds episodes 2 through 33.
+
+On turn 34 each hears “I came back to the house.” The three forks within
+each history resume exactly the same spore, including RNG and School.
+
+| First event | Island 1 | Complete reply |
+|---|---|---|
+| breathing | active and replay | He can see his grandfather was gone he missed moments. The house has a heart |
+| breathing | quiet | He can see his grandfather was gone he missed moments. The sky was back where the grass is different. |
+| quiet | active, replay and withdrawal | Spring will pass. Leo is a small conversation. |
+
+In the first history, choice 12 followed Leo's own “The”. Both matches
+offered `house` (1076), one admitted candidate got +2, and Leo took it.
+On choice 13 the island closed `was`. The ending comes from the
+[clock passage](../leo.txt#L235). The first sentence stays tangled in all
+three forks. In the other history the island woke and found no matching
+suffix. Each active replay reproduced its trace, reply and next spore.
+
+Two further forks from the breathing history varied the cue alone.
+“Do you remember the light?” woke episode 1 through `light`. It found no
+support. Leo said “He cannot tell you what is missing. Leo feels it is worth
+more.” For “I came back to the river.” no island returned. Leo said “He let
+the word”. Both replies stayed the same with island 1 quiet.
+
+## 001 · How a remembered line reaches a word
 
 The [local reader](island.h) scans an elected episode's retained tokens.
 Each tape ends at its own boundary. The reader tries the last three,
@@ -80,6 +156,10 @@ The original [corpus](../leo.txt#L285) contains “When he woke in the
 night the house was breathing.”
 
 This visit measures one change in the spoken surface. The unchanged
-first sentence and the changed ending are both retained. The next
-comparison should vary the remembered event independently of the cue
-and follow the islands across a full bank rollover.
+first sentence and the changed ending are both retained.
+
+The sampled replies above are recorded for GCC 14. On GCC 13.3 the
+[review of 001](https://github.com/ariannamethod/leo/pull/262#discussion_r4907720248)
+reported the breathing house in every fork. The visit prints the observed
+difference. A [controlled test](test.c) checks a change of winner with
+two candidates and a fixed score margin on every build.

@@ -44,13 +44,26 @@ typedef struct {
     float key[LEO_DIM];
 } NeoEpisode;
 
+#ifdef LEO_MYCELIUM
+#include "mycelium/bank.h"
+#endif
+
 typedef struct {
     NeoExpert expert[NEO_READERS];
     uint64_t human_turns;
     NeoEpisode episode[NEO_EPISODES];
     uint32_t episode_count, episode_cursor;
     float latest[LEO_DIM], novelty;
+#ifdef LEO_MYCELIUM
+    SleepBank bank;
+#endif
 } NeoMemory;
+
+#ifdef LEO_MYCELIUM
+#define NEO_V2_BYTES offsetof(NeoMemory, bank)
+#else
+#define NEO_V2_BYTES sizeof(NeoMemory)
+#endif
 
 _Static_assert(offsetof(NeoMemory, episode) == sizeof(NeoMemoryV1), "v1 memory prefix");
 
@@ -145,6 +158,10 @@ static int neo_inner_tick(Leo *leo, NeoParliament *p, int consolidate) {
     if (best >= 0) {
         const NeoEpisode *ep = &p->memory.episode[best];
         neo_hear_ids(p, leo, ep->token, ep->count, NEO_REPLAY);
+#ifdef LEO_MYCELIUM
+        if (!islands.disabled && p->gain && !p->no_episodes && p->recall_prior)
+            sleep_grow(&p->memory.bank, leo, &p->memory, ep);
+#endif
     }
     return best;
 }
@@ -254,6 +271,9 @@ static void neo_hear_line(NeoParliament *p, const Leo *leo, const char *line) {
     int n = leo_bpe_encode(&leo->model.bpe, (const uint8_t *)line,
                            (int)strlen(line), ids, LEO_LINE_BYTES);
     p->prior_id = 0;
+#ifdef LEO_MYCELIUM
+    islands.sleep.id = 0;
+#endif
     if (!n) return;
     neo_hear_ids(p, leo, ids, n, NEO_HUMAN);
     NeoMemory *m = &p->memory;
@@ -278,6 +298,10 @@ static void neo_hear_line(NeoParliament *p, const Leo *leo, const char *line) {
     if (m->episode_count < NEO_EPISODES) m->episode_count++;
     if (p->recall_prior && !p->no_episodes && !p->legacy)
         p->prior_id = neo_prior_episode(leo, m, &ep);
+#ifdef LEO_MYCELIUM
+    if (!islands.disabled && p->gain && !p->no_episodes && p->recall_prior)
+        sleep_wake(&islands.sleep, &m->bank, leo, p, &ep);
+#endif
 }
 
 static void neo_episode_prediction(const NeoEpisode *ep, const Leo *leo,
@@ -374,7 +398,7 @@ static void neo_prepare(void *body, const float *intention,
     p->opening = p->field_opening && !neo_opening_complete(leo, history, history_n);
     if (p->opening) {
 #ifdef LEO_MYCELIUM
-        island_prepare(&islands, p, history, history_n);
+        island_prepare(&islands, p, leo, history, history_n);
 #endif
         return;
     }
@@ -407,7 +431,7 @@ static void neo_prepare(void *body, const float *intention,
     if (total > 0.0f)
         for (int e = 0; e < NEO_SEATS; e++) p->gate[e] /= total;
 #ifdef LEO_MYCELIUM
-    island_prepare(&islands, p, history, history_n);
+    island_prepare(&islands, p, leo, history, history_n);
 #endif
 }
 
@@ -429,6 +453,8 @@ static float neo_score(void *body, uint16_t id, const float *vector, float base)
     float delta = neo_votes(p, body, id, votes);
 #ifdef LEO_MYCELIUM
     float extra = island_delta(&islands, p, id);
+    float old = sleep_delta(&islands.sleep, &((Leo *)body)->model.bpe.token[id]);
+    if (old > 0) { delta += old; islands.sleep.candidates++; }
     if (extra > 0) { delta += extra; islands.supported++; }
 #endif
     p->candidates++;
@@ -443,6 +469,8 @@ static void neo_choice(void *body, uint16_t id) {
     float votes[NEO_SEATS];
     float delta = neo_votes(p, body, id, votes);
 #ifdef LEO_MYCELIUM
+    float old = sleep_delta(&islands.sleep, &((Leo *)body)->model.bpe.token[id]);
+    delta += old;
     delta += island_delta(&islands, p, id);
 #endif
     p->choices++;
@@ -461,7 +489,7 @@ static void neo_choice(void *body, uint16_t id) {
 #ifdef LEO_MYCELIUM
         if (p->field_opening && !islands.disabled) {
             fputc(']', p->trace);
-            island_trace(&islands, p, id);
+            island_trace(&islands, p, id, old);
             fprintf(p->trace, ",\"opening\":%d,\"prior_id\":%llu}\n", p->opening,
                     (unsigned long long)p->prior_id);
             return;
@@ -526,6 +554,10 @@ static int neo_file_hash(FILE *f, uint64_t length, uint64_t *out) {
 
 static int neo_save(const Leo *leo, const NeoParliament *p, const char *path) {
     if (!neo_memory_valid(&p->memory) || !leo_state_finite(leo)) return 0;
+#ifdef LEO_MYCELIUM
+    if (!sleep_valid(&p->memory.bank, p->memory.human_turns, leo->inner_ticks,
+                     leo->model.bpe.vocab)) return 0;
+#endif
     char directory[1100], staged[1200];
     int n = snprintf(directory, sizeof directory, "%s.stage.XXXXXX", path);
     if (n <= 0 || n >= (int)sizeof directory || !mkdtemp(directory)) return 0;
@@ -540,14 +572,21 @@ static int neo_save(const Leo *leo, const NeoParliament *p, const char *path) {
         footer.version = 2;
         footer.dimension = LEO_DIM;
         footer.seats = NEO_SEATS;
-        footer.memory_bytes = sizeof p->memory;
+        footer.memory_bytes = NEO_V2_BYTES;
+#ifdef LEO_MYCELIUM
+        if (p->memory.bank.count) {
+            memcpy(footer.magic, "NEOLEO03", 8);
+            footer.version = 3;
+            footer.memory_bytes = sizeof p->memory;
+        }
+#endif
         ok = !fstat(fileno(f), &st) && st.st_size > 0;
         if (ok) {
             footer.body_bytes = (uint64_t)st.st_size;
-            footer.memory_hash = leo_hash64(&p->memory, sizeof p->memory);
+            footer.memory_hash = leo_hash64(&p->memory, footer.memory_bytes);
             ok = neo_file_hash(f, footer.body_bytes, &footer.body_hash) &&
                  fseek(f, 0, SEEK_END) == 0 &&
-                 leo_write_block(f, &p->memory, sizeof p->memory) &&
+                 leo_write_block(f, &p->memory, footer.memory_bytes) &&
                  leo_write_block(f, &footer, sizeof footer) &&
                  fflush(f) == 0 && fsync(fileno(f)) == 0;
         }
@@ -571,8 +610,13 @@ static int neo_load(Leo *leo, NeoParliament *p, const char *path) {
     int ok = !fstat(fileno(f), &st) && st.st_size > (off_t)sizeof footer &&
              !fseek(f, -(long)sizeof footer, SEEK_END) &&
              leo_read_block(f, &footer, sizeof footer);
-    if (ok) ok = ((footer.version == 2 && !memcmp(footer.magic, "NEOLEO02", 8) &&
+    if (ok) ok = (
+#ifdef LEO_MYCELIUM
+                  (footer.version == 3 && !memcmp(footer.magic, "NEOLEO03", 8) &&
                    footer.seats == NEO_SEATS && footer.memory_bytes == sizeof memory) ||
+#endif
+                  (footer.version == 2 && !memcmp(footer.magic, "NEOLEO02", 8) &&
+                   footer.seats == NEO_SEATS && footer.memory_bytes == NEO_V2_BYTES) ||
                   (footer.version == 1 && !memcmp(footer.magic, "NEOLEO01", 8) &&
                    footer.seats == NEO_READERS && footer.memory_bytes == sizeof(NeoMemoryV1))) &&
         footer.dimension == LEO_DIM && (uint64_t)st.st_size > sizeof footer + footer.memory_bytes &&
@@ -580,11 +624,21 @@ static int neo_load(Leo *leo, NeoParliament *p, const char *path) {
         neo_file_hash(f, footer.body_bytes, &hash) && hash == footer.body_hash &&
         leo_read_block(f, &memory, footer.memory_bytes) &&
         leo_hash64(&memory, footer.memory_bytes) == footer.memory_hash && neo_memory_valid(&memory);
+#ifdef LEO_MYCELIUM
+    if (ok && footer.version == 3) {
+        LeoStateHeader header;
+        ok = memory.bank.count && !fseek(f, 0, SEEK_SET) && leo_read_block(f, &header, sizeof header) &&
+             sleep_valid(&memory.bank, memory.human_turns, header.inner_ticks, leo->model.bpe.vocab);
+    }
+#endif
     fclose(f);
     if (ok) for (unsigned i = 0; i < memory.episode_count; i++)
         for (unsigned t = 0; t < memory.episode[i].count; t++)
             if (memory.episode[i].token[t] >= leo->model.bpe.vocab) ok = 0;
     if (!ok || !leo_load_state(leo, path)) return 0;
+#ifdef LEO_MYCELIUM
+    islands.sleep.id = 0;
+#endif
     p->memory = memory;
     p->prior_id = 0;
     leo_heard_replay(leo);
@@ -638,6 +692,15 @@ static int neo_inspect(const char *snapshot, const char *corpus) {
             unsigned slot = (p.memory.episode_cursor + NEO_EPISODES - p.memory.episode_count + j) % NEO_EPISODES;
             printf("%s%llu", j ? "," : "", (unsigned long long)p.memory.episode[slot].id);
         }
+#ifdef LEO_MYCELIUM
+        fputs("],\"sleeping\":[", stdout);
+        for (unsigned i = 0; i < p.memory.bank.count; i++) {
+            const SleepTape *t = &p.memory.bank.tape[i];
+            printf("%s{\"heard\":%llu,\"anchor\":%llu,\"tick\":%llu}", i ? "," : "",
+                   (unsigned long long)t->id, (unsigned long long)t->anchor,
+                   (unsigned long long)t->tick);
+        }
+#endif
         fputs("],\"reader_associations\":[", stdout);
         for (unsigned i = 0; i < NEO_READERS; i++) {
             const NeoExpert *reader = &p.memory.expert[i];

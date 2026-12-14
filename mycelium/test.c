@@ -44,22 +44,69 @@ static void voices_test(void) {
     }
     const uint16_t h[] = {1};
     NeoMemory before = p.memory;
-    island_prepare(&voice, &p, h, 1);
+    island_prepare(&voice, &p, NULL, h, 1);
     assert(island_delta(&voice,&p,2) == 1.0f);
     assert(island_delta(&voice,&p,7) == 0.5f);
     assert(island_delta(&voice,&p,8) == 0.0f);
     voice.muted = 3;
-    island_prepare(&voice,&p,h,1);
+    island_prepare(&voice,&p,NULL,h,1);
     assert(island_delta(&voice,&p,2) == 0.5f);
     assert(island_delta(&voice,&p,7) == 0.5f);
     p.opening = 1;
-    island_prepare(&voice,&p,h,1);
+    island_prepare(&voice,&p,NULL,h,1);
     assert(!island_delta(&voice,&p,2));
     p.opening = 0;
     voice.disabled = 1;
-    island_prepare(&voice,&p,h,1);
+    island_prepare(&voice,&p,NULL,h,1);
     assert(!island_delta(&voice,&p,2));
     assert(!memcmp(&p.memory,&before,sizeof before));
+}
+
+/* Two admitted candidates with a known margin. Exercise the same score
+ * hook as the mouth independently of corpus sampling and libm rounding. */
+static void margin_test(Leo *leo) {
+    NeoParliament p = {.field_opening=1, .gain=NEO_GAIN};
+    p.memory.human_turns = 2;
+    p.memory.episode_count = 1;
+    p.memory.episode[0] = (NeoEpisode){.id=1, .count=2, .token={' ', 'b'}};
+    p.source[NEO_READERS] = 1;
+    p.gate[NEO_READERS] = 0.5f;
+    neo_owner = &p;
+    const uint16_t h[] = {' '};
+    for (int quiet = 0; quiet <= 1; ++quiet) {
+        islands.muted = quiet;
+        island_prepare(&islands, &p, leo, h, 1);
+        p.base_best = p.voted_best = -INFINITY;
+        neo_score(leo, 'a', NULL, 0.5f);
+        neo_score(leo, 'b', NULL, 0);
+        assert(p.base_id == 'a' && p.voted_id == (quiet ? 'a' : 'b'));
+    }
+    islands.muted = 0;
+    neo_owner = NULL;
+}
+
+static void word_test(Leo *leo) {
+    const uint16_t ids[] = {'x','x',' ','T','h','e',' ','b','e','l','l','.',
+                            'T','h','e',' ','d','o','o','r','.'};
+    SleepVoice v = {0};
+    sleep_read(&v.words, leo, ids, sizeof ids / sizeof *ids, 1);
+    assert(sleep_id(&v.words, "xx") == UINT16_MAX);
+    assert(v.words.n == 6 && v.words.word[0] == v.words.word[3]);
+    const uint16_t history[] = {'t','h','e',' ','b','e'};
+    sleep_prepare(&v, leo, history, 6);
+    LeoToken last = {.length=3, .bytes="ll "};
+    assert(v.support.total == 2 && sleep_delta(&v, &last) == 1);
+    last.length = 2;  /* The next BPE piece might still extend bell. */
+    assert(!sleep_delta(&v, &last));
+    last.length = 3;
+    last.bytes[1] = 't';
+    assert(!sleep_delta(&v, &last));
+    const uint16_t end[] = {'b','e','l','l',' '};
+    sleep_prepare(&v, leo, end, 5);
+    assert(!v.support.total);
+    /* A forced exit cannot count a sentence boundary as an alternative. */
+    const uint16_t closed[] = {1,2,3,2,UINT16_MAX};
+    assert(!island_support(closed, 5, closed, 2).total);
 }
 
 static void saved_bank_test(void) {
@@ -75,9 +122,14 @@ static void saved_bank_test(void) {
     NeoParliament p = {.gain=NEO_GAIN, .mask=15, .field_opening=1, .recall_prior=1};
     Leo *leo = neo_birth(corpus, &p);
     assert(leo);
+    margin_test(leo);
+    word_test(leo);
     for (int i=0; i<34; ++i) neo_hear_line(&p, leo, "The house is warm. The bell rings.");
     assert(p.memory.episode_count == 32 && p.memory.episode_cursor == 2);
     for (int i=0; i<32; ++i) neo_inner_tick(leo, &p, 1);
+    SleepBank *bank = &p.memory.bank;
+    assert(bank->count == 2 && bank->tape[0].id == 33 && bank->tape[1].id == 34);
+    assert(bank->tape[1].anchor == 33 && bank->tape[0].tick == 32);
     assert(neo_save(leo, &p, snapshot));
     NeoMemory before = p.memory;
     neo_hear_line(&p, leo, "The bell rings.");
@@ -88,11 +140,37 @@ static void saved_bank_test(void) {
     p.source[NEO_READERS] = ep->id;
     p.gate[NEO_READERS] = 1;
     IslandVoice voice = {0};
-    island_prepare(&voice, &p, ep->token, 1);
+    island_prepare(&voice, &p, leo, ep->token, 1);
     assert(island_delta(&voice, &p, ep->token[1]) > 0);
     neo_hear_line(&p, leo, "The bell rings.");
-    island_prepare(&voice, &p, ep->token, 1);
+    island_prepare(&voice, &p, leo, ep->token, 1);
     assert(voice.seat[NEO_READERS].total == 0);
+    for (int i=0; i<31; ++i) neo_hear_line(&p, leo, "Leo is here.");
+    assert(!islands.sleep.id);
+    neo_hear_line(&p, leo, "The house is warm.");
+    assert(islands.sleep.id == 34);
+    const uint16_t h[] = {'t','h','e',' '};
+    island_prepare(&islands, &p, leo, h, 4);
+    LeoToken house = {.length=6, .bytes="house "};
+    assert(sleep_delta(&islands.sleep, &house) == 1);
+    islands.muted = 34;
+    island_prepare(&islands, &p, leo, h, 4);
+    assert(!sleep_delta(&islands.sleep, &house));
+    islands.muted = 0;
+    p.opening = 1;
+    island_prepare(&islands, &p, leo, h, 4);
+    assert(!sleep_delta(&islands.sleep, &house));
+    p.opening = 0;
+    assert(sleep_valid(bank, 67, 32, leo->model.bpe.vocab));
+    bank->tape[0].token[0] = leo->model.bpe.vocab;
+    assert(!sleep_valid(bank, 67, 32, leo->model.bpe.vocab));
+    assert(neo_load(leo, &p, snapshot));
+    for (unsigned i=1; i<=SLEEP_CAPACITY; ++i) {
+        NeoEpisode item = {.id=34+i, .count=2, .token={'a','b'}};
+        sleep_keep(bank, &item, item.id, (i+1)*32);
+    }
+    assert(bank->count == SLEEP_CAPACITY);
+    for (unsigned i=0; i<SLEEP_CAPACITY; ++i) assert(bank->tape[i].id > 34);
     leo_model_free(&leo->model);
     free(leo);
     unlink(snapshot); unlink(corpus); rmdir(dir);

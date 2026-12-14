@@ -3,8 +3,10 @@
 #ifndef LEO_ISLAND_VOICE_H
 #define LEO_ISLAND_VOICE_H
 #include "island.h"
+#include "sleep.h"
 
 typedef struct {
+    SleepVoice sleep;
     int disabled;
     uint64_t muted;
     IslandSupport seat[NEO_SEATS];
@@ -12,12 +14,16 @@ typedef struct {
 } IslandVoice;
 
 static void island_prepare(IslandVoice *voice, const NeoParliament *p,
-                           const uint16_t *history, int n) {
+                           const Leo *leo, const uint16_t *history, int n) {
     for (int e = NEO_READERS; e < NEO_SEATS; ++e)
         voice->seat[e] = (IslandSupport){.veto=UINT16_MAX};
     voice->supported = 0;
+    voice->sleep.candidates = 0;
+    voice->sleep.support = (IslandSupport){.veto=UINT16_MAX};
     if (voice->disabled || !p->field_opening || p->opening || !p->gain ||
         p->no_episodes || p->legacy || n <= 0) return;
+    if (voice->sleep.id && voice->sleep.id != voice->muted)
+        sleep_prepare(&voice->sleep, leo, history, n);
     const NeoMemory *m = &p->memory;
     for (int e = NEO_READERS; e < NEO_SEATS; ++e) {
         uint64_t id = p->source[e];
@@ -42,7 +48,7 @@ static float island_delta(const IslandVoice *voice, const NeoParliament *p, uint
     return 2.0f * vote;
 }
 
-static void island_trace(const IslandVoice *voice, const NeoParliament *p, uint16_t id) {
+static void island_trace(const IslandVoice *voice, const NeoParliament *p, uint16_t id, float old) {
     if (voice->disabled) return;
     fprintf(p->trace, ",\"supported_candidates\":%u,\"island_delta\":%.9g,\"islands\":[",
             voice->supported, island_delta(voice, p, id));
@@ -56,5 +62,14 @@ static void island_trace(const IslandVoice *voice, const NeoParliament *p, uint1
                 s->veto == UINT16_MAX ? -1 : (int)s->veto);
     }
     fputc(']', p->trace);
+    const SleepVoice *v = &voice->sleep;
+    if (v->id && v->id != voice->muted && !p->opening) {
+        const IslandSupport *s = &v->support;
+        fprintf(p->trace, ",\"returning\":{\"episode\":%llu,\"tick\":%llu,\"cue\":\"%s\","
+                "\"depth\":%u,\"total\":%u,\"veto\":\"%s\",\"candidates\":%u,\"delta\":%.9g}",
+                (unsigned long long)v->id, (unsigned long long)v->tick, v->cue,
+                s->depth, s->total, s->veto == UINT16_MAX ? "" : v->words.bytes + s->veto,
+                v->candidates, old);
+    }
 }
 #endif
