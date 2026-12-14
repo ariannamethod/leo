@@ -25,7 +25,8 @@ static IslandSupport island_lookup(const uint16_t *tape, size_t length,
         IslandSupport s = {.tape=tape, .length=length, .suffix=history+n-d,
                            .depth=d, .veto=veto};
         for (size_t i = d; i < length; ++i) {
-            if (tape[i] == veto || memcmp(tape+i-d, s.suffix, d*sizeof *tape)) continue;
+            if (tape[i] == UINT16_MAX || tape[i] == veto ||
+                memcmp(tape+i-d, s.suffix, d*sizeof *tape)) continue;
             if (!s.total) s.first = tape[i];
             else if (s.first != tape[i]) s.branched = 1;
             ++s.total;
