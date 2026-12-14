@@ -72,6 +72,10 @@ typedef struct {
 
 /* This executable owns one body. Tests may swap the owner between calls. */
 static NeoParliament *neo_owner;
+#ifdef LEO_MYCELIUM
+#include "mycelium/voice.h"
+static IslandVoice islands;
+#endif
 
 static void neo_prediction(const NeoExpert *e, const float *context, float *out) {
     leo_project(e->association, context, out);
@@ -368,7 +372,12 @@ static void neo_prepare(void *body, const float *intention,
     p->active = 0;
     p->pressure = p->disagreement = 0;
     p->opening = p->field_opening && !neo_opening_complete(leo, history, history_n);
-    if (p->opening) return;
+    if (p->opening) {
+#ifdef LEO_MYCELIUM
+        island_prepare(&islands, p, history, history_n);
+#endif
+        return;
+    }
     float retrieval[LEO_DIM] = {0};
     for (int e = 0; e < NEO_READERS; e++) {
         float spoken[LEO_DIM] = {0}, context[LEO_DIM], heard[LEO_DIM];
@@ -397,6 +406,9 @@ static void neo_prepare(void *body, const float *intention,
     }
     if (total > 0.0f)
         for (int e = 0; e < NEO_SEATS; e++) p->gate[e] /= total;
+#ifdef LEO_MYCELIUM
+    island_prepare(&islands, p, history, history_n);
+#endif
 }
 
 static float neo_votes(const NeoParliament *p, const Leo *leo, uint16_t id,
@@ -415,6 +427,10 @@ static float neo_score(void *body, uint16_t id, const float *vector, float base)
     if (!p) return 0.0f;
     float votes[NEO_SEATS];
     float delta = neo_votes(p, body, id, votes);
+#ifdef LEO_MYCELIUM
+    float extra = island_delta(&islands, p, id);
+    if (extra > 0) { delta += extra; islands.supported++; }
+#endif
     p->candidates++;
     if (base > p->base_best) { p->base_best = base; p->base_id = id; }
     if (base + delta > p->voted_best) { p->voted_best = base + delta; p->voted_id = id; }
@@ -426,6 +442,9 @@ static void neo_choice(void *body, uint16_t id) {
     if (!p) return;
     float votes[NEO_SEATS];
     float delta = neo_votes(p, body, id, votes);
+#ifdef LEO_MYCELIUM
+    delta += island_delta(&islands, p, id);
+#endif
     p->choices++;
     p->changed_top += p->base_id != p->voted_id;
     if (p->trace) {
@@ -439,6 +458,15 @@ static void neo_choice(void *body, uint16_t id) {
             fprintf(p->trace, "%s{\"seat\":%d,\"episode\":%llu,\"gate\":%.9g,\"vote\":%.9g,"
                     "\"contribution\":%.9g}", e ? "," : "", e, (unsigned long long)p->source[e],
                     p->gate[e], votes[e], p->gain * p->gate[e] * votes[e]);
+#ifdef LEO_MYCELIUM
+        if (p->field_opening && !islands.disabled) {
+            fputc(']', p->trace);
+            island_trace(&islands, p, id);
+            fprintf(p->trace, ",\"opening\":%d,\"prior_id\":%llu}\n", p->opening,
+                    (unsigned long long)p->prior_id);
+            return;
+        }
+#endif
         if (p->field_opening)
             fprintf(p->trace, "],\"opening\":%d,\"prior_id\":%llu}\n", p->opening,
                     (unsigned long long)p->prior_id);
@@ -644,6 +672,9 @@ static int neo_usage(const char *name) {
                     "       [--seed UINT64] [--off] [--mask 0..15] [--trace NEW_JSONL]\n"
                     "       [--fixed] [--no-episodes] [--mute-episode ID] [--idle-before 0..4096]\n"
                     "       [--no-consolidation] [--field-opening | --assembly-002 | --legacy]\n"
+#ifdef LEO_MYCELIUM
+                    "       [--no-islands | --mute-island ID]\n"
+#endif
                     "One input line per turn; EOF saves the requested snapshot.\n", name, name);
     return 2;
 }
@@ -661,6 +692,23 @@ int main(int argc, char **argv) {
     int route_set = 0, consolidate = 1;
     NeoParliament parliament = {.gain = NEO_GAIN, .mask = 15, .field_opening = 1, .recall_prior = 1};
     for (int i = 1; i < argc; i++) {
+#ifdef LEO_MYCELIUM
+        if (!strcmp(argv[i], "--no-islands")) {
+            if (islands.muted) return neo_usage(argv[0]);
+            islands.disabled = 1;
+            continue;
+        }
+        if (!strcmp(argv[i], "--mute-island")) {
+            if (islands.disabled || i+1 >= argc) return neo_usage(argv[0]);
+            char *end;
+            errno = 0;
+            const char *arg = argv[++i];
+            islands.muted = strtoull(arg, &end, 10);
+            if (errno || !isdigit((unsigned char)*arg) || *end || !islands.muted)
+                return neo_usage(argv[0]);
+            continue;
+        }
+#endif
         if (!strcmp(argv[i], "--off")) { parliament.gain = 0; continue; }
         if (!strcmp(argv[i], "--field-opening") || !strcmp(argv[i], "--assembly-002") ||
             !strcmp(argv[i], "--legacy")) {

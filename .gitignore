@@ -14,3 +14,6 @@ neoleo-test
 *.neostate
 
 __pycache__/
+
+/leo-mycelium
+/leo-island-test

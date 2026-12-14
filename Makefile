@@ -18,3 +18,14 @@ test-neoleo: neoleo tests/neoleo_test.c neoleo.c leo.c
 	$(CC) $(CFLAGS) tests/neoleo_test.c -lm -pthread -o neoleo-test
 	./neoleo-test
 	python3 tests/neoleo_idle.py
+
+.PHONY: mycelium test-mycelium
+mycelium: leo-mycelium
+
+leo-mycelium: neoleo.c leo.c mycelium/island.h mycelium/voice.h
+	$(CC) $(CFLAGS) -DLEO_MYCELIUM neoleo.c -lm -pthread -o $@
+
+test-mycelium: mycelium neoleo
+	$(CC) $(CFLAGS) mycelium/test.c -lm -pthread -o leo-island-test
+	./leo-island-test
+	python3 mycelium/visit.py
